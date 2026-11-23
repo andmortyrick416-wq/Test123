@@ -3,23 +3,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: control bar → KPI strip → tabbed workspace (overview / checklist / value / story / basis) */
+/* Layout: header + controls → summary strip → tabbed workspace (overview / checklist / homerun scorecard / story / basis) */
 :root{
   --bg:#F2F5F4; --surface:#FFFFFF; --surface-2:#E8EEEC; --ink:#13201C; --muted:#5A6A65; --line:#D5DFDB;
-  --accent:#0E7458; --accent-soft:#D6EDE5; --sun:#D99613; --sun-soft:#FBEFD3;
+  --accent:#0E7458; --accent-soft:#D6EDE5; --sun:#D99613; --sun-soft:#FBEFD3; --ghost:#A9BDB6;
   --good:#1E8449; --warn:#B86E05; --bad:#B9402B;
   --good-soft:#DDF1E3; --warn-soft:#FCEBD0; --bad-soft:#F8DCD5;
   --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0F1715; --surface:#16211E; --surface-2:#1E2C28; --ink:#E5EEEB; --muted:#93A6A0; --line:#2B3C37;
-  --accent:#3CC59A; --accent-soft:#173D32; --sun:#F0B43E; --sun-soft:#3B2F14;
+  --accent:#3CC59A; --accent-soft:#173D32; --sun:#F0B43E; --sun-soft:#3B2F14; --ghost:#4A615A;
   --good:#4CC57C; --warn:#E9A23B; --bad:#EE7860; --good-soft:#173A26; --warn-soft:#3A2B12; --bad-soft:#3D1F19; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0F1715; --surface:#16211E; --surface-2:#1E2C28; --ink:#E5EEEB; --muted:#93A6A0; --line:#2B3C37;
-  --accent:#3CC59A; --accent-soft:#173D32; --sun:#F0B43E; --sun-soft:#3B2F14;
+  --accent:#3CC59A; --accent-soft:#173D32; --sun:#F0B43E; --sun-soft:#3B2F14; --ghost:#4A615A;
   --good:#4CC57C; --warn:#E9A23B; --bad:#EE7860; --good-soft:#173A26; --warn-soft:#3A2B12; --bad-soft:#3D1F19; color-scheme:dark }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5}
 .wrap{max-width:1240px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
@@ -29,13 +30,13 @@ h3{font-size:.95rem;font-weight:600}
 p{margin:0}
 .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
 .muted{color:var(--muted)}
+.small{font-size:.8rem}
 .num{font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* header */
 .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
-.top .title{display:flex;flex-direction:column;gap:4px;min-width:0}
+.top .title{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:640px}
 .example-tag{display:inline-block;background:var(--sun-soft);color:var(--ink);border:1px solid var(--sun);border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:600;margin-left:6px;vertical-align:middle}
 .controls{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .seg{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
@@ -45,7 +46,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .chip-btn{border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:500}
 .chip-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 
-/* KPI strip */
+.daybar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.daybar label{font-weight:600;font-size:.85rem;white-space:nowrap}
+.daybar input[type=range]{flex:1;min-width:160px;accent-color:var(--sun)}
+.daybar .num{font-family:var(--display);font-weight:700;min-width:84px}
+
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .tile .big{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1.1}
@@ -55,42 +60,46 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .bar > b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--sun)}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;width:max-content}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
-.week-ctl{display:flex;align-items:center;gap:8px}
-.week-ctl input{flex:1;min-width:0;accent-color:var(--sun)}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.idle{background:var(--surface-2);color:var(--muted)}
 
-/* tabs */
+.alert{border:1px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:.86rem}
+.alert strong{color:var(--warn)}
+
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .panel{display:flex;flex-direction:column;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
 .grid2b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;gap:8px 12px;align-items:baseline;flex-wrap:wrap}
 
 /* gantt */
 .gantt{display:flex;flex-direction:column;gap:6px;overflow-x:auto}
-.g-row{display:grid;grid-template-columns:170px minmax(380px,1fr) 44px;gap:10px;align-items:center}
+.g-row{display:grid;grid-template-columns:190px minmax(380px,1fr) 44px;gap:10px;align-items:center}
 .g-name{font-size:.82rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g-track{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--wk) - 1px),var(--line) calc(var(--wk) - 1px) var(--wk));border-radius:4px}
+.g-name b{font-family:var(--display);color:var(--accent);margin-right:6px}
+.g-track{position:relative;height:22px;border-radius:4px;background:linear-gradient(90deg,var(--surface-2),var(--surface-2)) no-repeat;background-size:100% 1px;background-position:0 50%}
 .g-bar{position:absolute;top:3px;bottom:3px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
 .g-bar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
-.g-bar.late{border-color:var(--warn)}
+.g-bar.late{border-color:var(--warn);background:var(--warn-soft)}
+.g-ms{position:absolute;top:50%;width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg);background:var(--surface);border:2px solid var(--ink);z-index:3}
+.g-ms.done{background:var(--good);border-color:var(--good)}
 .g-today{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--sun);z-index:2}
 .g-pct{font-size:.78rem;text-align:right;color:var(--muted)}
 .g-axis{position:relative;height:16px;font-size:.7rem;color:var(--muted)}
-.g-axis span{position:absolute;transform:translateX(-50%)}
+.g-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.76rem;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:12px;height:8px;border-radius:2px;display:inline-block}
 
-/* lists */
-.ms-list,.risk-list,.vm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.ms-list li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:3px}
-.dot.done{background:var(--good);border-color:var(--good)}
-.dot.next{border-color:var(--sun);background:var(--sun-soft)}
+/* milestones */
+.ttv{display:flex;flex-direction:column}
+.ttv-row{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px 150px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ttv-row:last-child{border-bottom:0}
+.ttv-row.head{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding-top:0}
+.ttv-row input{width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;text-align:right}
+.risk-list,.vm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .risk-list li{border-left:3px solid var(--warn);padding:2px 0 2px 10px}
 .risk-list li.high{border-left-color:var(--bad)}
 .vm-list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
@@ -103,31 +112,48 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .phase{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .phase > summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px 16px;align-items:center}
 .phase > summary::-webkit-details-marker{display:none}
-.phase > summary .ph-title{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.ph-idx{font-family:var(--display);font-weight:700;color:var(--accent);font-size:.85rem}
+.ph-title{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ph-idx{font-family:var(--display);font-weight:700;color:var(--accent);font-size:.8rem;letter-spacing:.04em}
 .ph-meta{font-size:.78rem;color:var(--muted)}
 .ph-prog{display:flex;flex-direction:column;gap:4px;font-size:.78rem;text-align:right}
 .items{border-top:1px solid var(--line);display:flex;flex-direction:column}
-.item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;padding:10px 18px;align-items:start;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px;padding:10px 18px;align-items:start;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item input{width:17px;height:17px;margin-top:2px;accent-color:var(--accent)}
 .item.done .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.item .note{grid-column:2/-1;font-size:.78rem;color:var(--muted)}
 .tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .tag{font-size:.7rem;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
 .tag.own-C{background:var(--sun-soft);color:var(--ink)} .tag.own-H{background:var(--accent-soft);color:var(--ink)}
 .tag.gate{background:var(--ink);color:var(--surface)}
+.tag.hx{border:1px solid var(--accent);background:transparent;color:var(--accent)}
+.tag.ms{border:1px solid var(--sun);background:transparent;color:var(--ink)}
 .ph-goal{padding:0 18px 12px;font-size:.85rem;color:var(--muted)}
 
-/* KPI table */
+/* scorecard */
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.85rem}
-th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.num,th.num{text-align:right}
-td input{width:86px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right;font:inherit;font-variant-numeric:tabular-nums}
-.kbar{min-width:140px}
+td input,.roi input{width:96px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right;font:inherit;font-variant-numeric:tabular-nums}
+.funnel{display:flex;flex-direction:column;gap:10px}
+.f-row{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center}
+.f-label{font-size:.84rem;font-weight:600}
+.f-label span{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.f-bars{display:flex;flex-direction:column;gap:3px}
+.f-bar{height:10px;border-radius:3px;min-width:2px}
+.f-bar.base{background:var(--ghost)} .f-bar.cur{background:var(--accent)} .f-bar.tgt{background:transparent;border:1.5px dashed var(--sun);height:10px}
+.f-val{font-size:.8rem;text-align:right}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)}
+.roi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.roi label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--muted);font-weight:600}
+.roi input{width:100%}
+.roi-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--surface-2);border-radius:10px;padding:12px}
+.stat b{display:block;font-family:var(--display);font-size:1.25rem}
+.stat span{font-size:.76rem;color:var(--muted)}
 
-/* story */
 .story p+p{margin-top:10px}
 .story-lede{font-size:1.02rem;max-width:68ch}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -135,19 +161,21 @@ td input{width:86px;padding:5px 8px;border:1px solid var(--line);border-radius:6
 .fact b{display:block;font-family:var(--display);font-size:1.05rem}
 .fact span{font-size:.76rem;color:var(--muted)}
 .steps{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .mods ul{margin:6px 0 0;padding-left:1.1em}
-.claims td:first-child{font-weight:600}
 a{color:var(--accent)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:8px;font-size:.82rem;font-weight:600}
 .btn.confirm{border-color:var(--bad);color:var(--bad)}
 .toast{font-size:.8rem;color:var(--good);min-height:1.2em}
-textarea.copybox{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea.copybox{width:100%;min-height:140px;font:12px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.principle{border-top:2px solid var(--accent);padding-top:8px}
+.principle h3{font-size:.9rem;margin-bottom:4px}
 
 @media (max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid2b{grid-template-columns:1fr}}
-@media (max-width:560px){.strip{grid-template-columns:1fr}.phase > summary{grid-template-columns:1fr}.ph-prog{text-align:left}.item{grid-template-columns:22px minmax(0,1fr)}.item .tags{grid-column:2;justify-content:flex-start}.g-row{grid-template-columns:120px minmax(320px,1fr) 40px}}
-@media (prefers-reduced-motion:no-preference){.bar>i,.g-bar i{transition:width .35s ease}}
+@media (max-width:560px){.strip{grid-template-columns:1fr}.phase > summary{grid-template-columns:1fr}.ph-prog{text-align:left}.item{grid-template-columns:22px minmax(0,1fr)}.item .tags{grid-column:2;justify-content:flex-start}.g-row{grid-template-columns:130px minmax(320px,1fr) 40px}.f-row{grid-template-columns:96px minmax(0,1fr) 84px}.ttv-row{grid-template-columns:minmax(0,1fr) 56px 76px}.ttv-row > :last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){.bar>i,.g-bar i,.f-bar{transition:width .35s ease}}
 </style>
 
 <div class="wrap">
@@ -163,36 +191,44 @@ textarea.copybox{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospac
     </div>
   </header>
 
+  <div class="daybar">
+    <label for="dayRange">Report day</label>
+    <input type="range" id="dayRange" min="0" max="90" step="1">
+    <span class="num" id="dayLabel">Day 0</span>
+    <span class="muted small num" id="dayContext"></span>
+  </div>
+
   <section class="strip" aria-label="Summary">
     <div class="tile">
-      <span class="eyebrow">Checklist complete</span>
+      <span class="eyebrow">Next value milestone</span>
+      <h3 id="tMs"></h3>
+      <span id="tMsPill"></span>
+      <span class="sub num" id="tMsSub"></span>
+    </div>
+    <div class="tile">
+      <span class="eyebrow">Homeruns per month</span>
+      <span class="big num" id="tHr">0</span>
+      <span class="sub num" id="tHrSub"></span>
+    </div>
+    <div class="tile">
+      <span class="eyebrow">Checklist vs plan</span>
       <span class="big num" id="tOverall">0%</span>
       <div class="bar" aria-hidden="true"><i id="tOverallBar"></i><b id="tExpectedMark"></b></div>
       <span class="sub num" id="tOverallSub"></span>
     </div>
     <div class="tile">
-      <span class="eyebrow">Schedule health</span>
-      <span id="tHealth"></span>
-      <span class="big num" id="tVariance">0 pts</span>
-      <span class="sub" id="tHealthSub"></span>
-    </div>
-    <div class="tile">
-      <span class="eyebrow">Report week</span>
-      <span class="big num" id="tWeek">Week 0</span>
-      <div class="week-ctl"><input type="range" id="weekRange" min="0" max="20" step="0.5" aria-label="Report week"></div>
-      <span class="sub num" id="tWeekSub"></span>
-    </div>
-    <div class="tile">
-      <span class="eyebrow">Next go/no-go gate</span>
-      <h3 id="tGate"></h3>
-      <span class="sub" id="tGateSub"></span>
+      <span class="eyebrow">Payback</span>
+      <span class="big num" id="tRoi">–</span>
+      <span class="sub" id="tRoiSub"></span>
     </div>
   </section>
+
+  <div class="alert" id="measureAlert" hidden></div>
 
   <nav class="tabs" role="tablist" aria-label="Views">
     <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button role="tab" data-tab="checklist" aria-selected="false">Checklist</button>
-    <button role="tab" data-tab="value" aria-selected="false">Value &amp; KPIs</button>
+    <button role="tab" data-tab="value" aria-selected="false">Homerun scorecard</button>
     <button role="tab" data-tab="story" aria-selected="false">Customer story</button>
     <button role="tab" data-tab="basis" aria-selected="false">Pico basis</button>
   </nav>
@@ -200,15 +236,15 @@ textarea.copybox{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospac
   <!-- OVERVIEW -->
   <section class="panel" data-panel="overview">
     <div class="card">
-      <div class="card-head"><h2>Phase timeline</h2>
-        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Done</span><span><i class="sw" style="background:var(--surface-2);border:1px solid var(--line)"></i>Planned</span><span><i class="sw" style="background:var(--warn-soft);border:1px solid var(--warn)"></i>Behind plan</span><span><i class="sw" style="background:var(--sun)"></i>Report week</span></div>
+      <div class="card-head"><h2>Roll-out waves</h2>
+        <div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Done</span><span><i class="sw" style="background:var(--surface-2);border:1px solid var(--line)"></i>Planned</span><span><i class="sw" style="background:var(--warn-soft);border:1px solid var(--warn)"></i>Behind plan</span><span>◆ Value milestone</span><span><i class="sw" style="background:var(--sun)"></i>Report day</span></div>
       </div>
       <div class="gantt" id="gantt"></div>
     </div>
     <div class="grid2">
       <div class="card">
-        <h2>Milestones</h2>
-        <ul class="ms-list" id="milestones"></ul>
+        <div class="card-head"><h2>Time to value</h2><span class="muted small">Enter the day each milestone was actually reached.</span></div>
+        <div class="ttv" id="ttv"></div>
       </div>
       <div class="card">
         <h2>Scenario risks</h2>
@@ -226,6 +262,7 @@ textarea.copybox{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospac
         <button data-own="H" aria-pressed="false">HomeZero</button>
         <button data-own="J" aria-pressed="false">Joint</button>
       </div>
+      <label><input type="checkbox" id="hxOnly"> Homeowner experience only</label>
       <label><input type="checkbox" id="hideDone"> Hide completed</label>
       <div class="toolbar" style="margin-left:auto">
         <button class="btn" id="copyBtn">Copy status report</button>
@@ -237,19 +274,36 @@ textarea.copybox{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospac
     <div id="phases" style="display:flex;flex-direction:column;gap:12px"></div>
   </section>
 
-  <!-- VALUE -->
+  <!-- HOMERUN SCORECARD -->
   <section class="panel" data-panel="value" hidden>
     <div class="card">
-      <div class="card-head"><h2>Value scorecard</h2><span class="muted" style="font-size:.8rem">Edit the "Current" column as real numbers come in. Bars show progress from baseline to target.</span></div>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>KPI</th><th class="num">Baseline</th><th class="num">Target</th><th class="num">Current</th><th>Progress to target</th><th>Pico lever</th></tr></thead>
-        <tbody id="kpiBody"></tbody>
-      </table></div>
+      <div class="card-head">
+        <h2>Homerun funnel, per month</h2>
+        <div class="seg" role="group" aria-label="Target preset" id="presetSeg">
+          <button data-preset="claims" aria-pressed="true">Targets: HomeZero claims</button>
+          <button data-preset="half" aria-pressed="false">Targets: half of claims</button>
+        </div>
+      </div>
+      <p class="muted small">A Homerun™ is HomeZero's end-to-end measure: a visitor who becomes a signed customer and is installed successfully in one go. Grey is the baseline, green is the current month, the dashed outline is the target.</p>
+      <div class="funnel" id="funnel"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h2>Scorecard</h2><span class="muted small">Edit "Current" as monthly numbers come in.</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Measure</th><th class="num">Baseline</th><th class="num">Target</th><th class="num">Current</th><th class="num">Change</th><th>Pico lever</th></tr></thead>
+          <tbody id="kpiBody"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h2>When value lands</h2>
+        <ul class="vm-list" id="valueMoments"></ul>
+      </div>
     </div>
     <div class="card">
-      <h2>When value lands</h2>
-      <p class="muted">Each value moment unlocks when the phase that delivers it is fully checked off.</p>
-      <ul class="vm-list" id="valueMoments"></ul>
+      <div class="card-head"><h2>Business case</h2><span class="muted small">Prices are HomeZero's published "from" prices; adjust to the actual quote.</span></div>
+      <div class="roi" id="roiIn"></div>
+      <div class="roi-out" id="roiOut"></div>
     </div>
   </section>
 
@@ -265,367 +319,419 @@ textarea.copybox{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospac
   <!-- BASIS -->
   <section class="panel" data-panel="basis" hidden>
     <div class="card">
-      <h2>What this plan is built on</h2>
-      <p style="max-width:75ch">HomeZero does not publish implementation documentation, so this plan is derived from what its public website and press describe about Platform Pico (Platform Installatie Capaciteit Optimalisatie). Module names below are HomeZero's own. Where the plan assumes how a module is configured, treat it as a hypothesis to confirm with HomeZero during discovery.</p>
-      <div class="mods">
-        <div><h3>Sales modules</h3><ul><li>Lead Flows &amp; Lead Management</li><li>Lead Filter (area &amp; technical feasibility)</li><li>Vragenlijst Widget (questionnaire on your site)</li><li>Huisscan / Huisscan Ari &amp; AI Videoscan</li><li>Rekenmodellen (calculation models)</li><li>Offerte Module &amp; Catalogus</li><li>Sales CRM, Sales Automations, Custom Workflows</li><li>Communicatie, Aanbetaling, Financiering</li><li>AI Adviseurs, energy-hub configurator</li></ul></div>
-        <div><h3>Operations modules</h3><ul><li>Planning: job sequencing, matching monteurs with the right certificates and tools</li><li>Monteur app</li><li>Schouwformulieren (digital inspection)</li><li>Project management</li><li>Asset management</li><li>Werkgebieden (service areas) &amp; capacity marketplace between installers</li></ul></div>
-        <div><h3>Who it serves</h3><ul><li>Installers: solar, heat pump, home battery, airco, all-round sustainable installers</li><li>Manufacturers and wholesalers that sell through installers</li><li>B2B2C channels: associations, banks, insurers, comparison sites, advisors</li><li>Public references: ANWB (ANWB Zon), Consumentenbond, SolarWatt, IsoleerBewust, Qvantum; partnership with TDI500</li></ul></div>
-        <div><h3>Commercials (public, indicative)</h3><ul><li>Implementation fee from €2,500</li><li>All-in from €750/month for 2 users and 3 measures</li><li>White-label; integrates with most CRMs and ERPs</li><li>Older listing: from €7,500 + €1,000/month</li></ul></div>
+      <h2>How this plan follows HomeZero's own approach</h2>
+      <div class="principles">
+        <div class="principle"><h3>Live in days or weeks</h3><p class="small">HomeZero states customers go live "within a few days or a few weeks" depending on package and integrations. The plan puts the first live lead in the first weeks and treats everything else as follow-on waves.</p></div>
+        <div class="principle"><h3>GO → PRO → OPS</h3><p class="small">The platform is layered as GO (lead flows), PRO (CRM) and OPS (ERP). Customers can keep their current CRM/ERP or move fully into Pico. The waves follow that layering, so value starts before the heavier operations work.</p></div>
+        <div class="principle"><h3>Homeruns as the north star</h3><p class="small">HomeZero measures success as Homeruns™: visitor to signed customer to a first-time-right installation. The scorecard tracks the whole funnel, not just lead volume, and requires a baseline before go-live.</p></div>
+        <div class="principle"><h3>Pilot before scale (B2B2C)</h3><p class="small">For B2B2C partners HomeZero describes an assessment and demo, proposition workshops, and a paid pilot before scaling. The large-customer scenarios follow that sequence.</p></div>
+        <div class="principle"><h3>Facilitate the buyer</h3><p class="small">HomeZero's intake advice: show the price before asking for contact details, always offer an "I don't know" option, reassure above the form and call back within one working day. These are tagged as homeowner-experience items.</p></div>
+        <div class="principle"><h3>Improve every month</h3><p class="small">HomeZero ships improvements every two weeks and offers growth optimisation (conversion experiments). The plan ends with 30/60/90-day value reviews instead of a project close.</p></div>
       </div>
     </div>
     <div class="card">
-      <h2>Vendor-stated results</h2>
-      <p class="muted">These figures come from HomeZero's own use-case pages and have no published methodology. They are used here only to set plausible targets.</p>
-      <div class="tbl-wrap"><table class="claims"><thead><tr><th>Claim</th><th>Context</th></tr></thead><tbody>
-        <tr><td>+30% visitor → lead</td><td>Airco installer use case</td></tr>
-        <tr><td>+20% lead → deal</td><td>Airco installer use case</td></tr>
-        <tr><td>40% shorter sales cycle</td><td>Home battery installer use case</td></tr>
-        <tr><td>Fewer site inspections, higher conversion</td><td>Huisscan Ari: photos, 3D models and AI analysis (still being validated with TDI500 members)</td></tr>
-      </tbody></table></div>
+      <h2>Platform Pico at a glance</h2>
+      <p class="small" style="max-width:78ch">Pico (Platform Installatie Capaciteit Optimalisatie) is HomeZero's white-label CRM/ERP for lead flows, quotes, planning and field service. HomeZero serves installers and B2B2C partners in the Netherlands, Belgium and Germany; the software is also offered in France and the UK. Module names below are HomeZero's own.</p>
+      <div class="mods">
+        <div><h3>Leads (GO)</h3><ul><li>Lead Flows, Website Widget, Vragenlijst</li><li>Lead Filter: per-measure qualification</li><li>Rekenmodellen: personal business case</li><li>Huisscan, photo module, AI-dakscan, AI Videoscan</li><li>Workflow, Aanbetaling, Financiering, AI Adviseurs</li></ul></div>
+        <div><h3>Sales (PRO)</h3><ul><li>Sales CRM with mail &amp; WhatsApp</li><li>Offerte Module with e-sign, Catalogus</li><li>Lead Management, Sales Automations, Custom Workflows</li><li>Adviseurs Planning, Schouwformulieren</li></ul></div>
+        <div><h3>Operations (OPS)</h3><ul><li>Planning board for monteurs and agents</li><li>Field App / Monteur App: digital handover</li><li>Gebieden, Project &amp; Asset Management</li><li>Netwerkbeheer and capacity marketplace</li><li>100+ integrations (e.g. Salesdock, Syntess Atrium)</li></ul></div>
+        <div><h3>Services</h3><ul><li>Conversion / growth optimisation</li><li>Network onboarding and management</li><li>Workforce management, quality &amp; NPS</li><li>Operational support and outsourcing</li><li>Data analysis, innovation experiments</li></ul></div>
+      </div>
+      <p class="small muted">Still in development per HomeZero: Huisscan Ari (AI + AR video scan, being validated with TDI500 members). Some items such as portals, customer environment and capacity map have been shown as "soon" or roadmap. Keep these off the critical path.</p>
+    </div>
+    <div class="grid2b">
+      <div class="card">
+        <h2>Published prices</h2>
+        <div class="tbl-wrap"><table><thead><tr><th>Segment</th><th class="num">Implementation</th><th class="num">Per month</th></tr></thead><tbody>
+          <tr><td>Installers (B2C)</td><td class="num">from €2,500</td><td class="num">from €750 (2 users, 3 measures)</td></tr>
+          <tr><td>B2B2C organisations</td><td class="num">from €5,000</td><td class="num">from €1,500</td></tr>
+        </tbody></table></div>
+        <p class="small muted">Monthly price depends on organisation size, modules, services and volume.</p>
+      </div>
+      <div class="card">
+        <h2>Vendor-stated results</h2>
+        <div class="tbl-wrap"><table><thead><tr><th>Claim</th><th>Where</th></tr></thead><tbody>
+          <tr><td><strong>+30%</strong> visitor → lead</td><td>Most installer use cases</td></tr>
+          <tr><td><strong>+20%</strong> lead → signed deal</td><td>Most installer use cases</td></tr>
+          <tr><td><strong>−50%</strong> hopeless leads / time lost on them</td><td>Heat pump, solar, battery, airco, insulation</td></tr>
+          <tr><td><strong>−40%</strong> sales cycle / advice-to-install time</td><td>Heat pump, battery, all-round, banks</td></tr>
+          <tr><td><strong>+15%</strong> lead → deal</td><td>Home page headline</td></tr>
+        </tbody></table></div>
+        <p class="small muted">No methodology is published. The tool uses these only as target presets, and offers a conservative preset at half the claimed effect.</p>
+      </div>
     </div>
     <div class="card">
       <h2>Sources</h2>
-      <ul style="margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px">
-        <li><a href="https://homezero.ai/project-pico" target="_blank" rel="noopener">homezero.ai/project-pico</a></li>
-        <li><a href="https://homezero.ai/use-cases/duurzame-totaal-installateur" target="_blank" rel="noopener">Use case: duurzame totaal installateur</a></li>
-        <li><a href="https://homezero.ai/use-cases/thuisbatterij-installateur" target="_blank" rel="noopener">Use case: thuisbatterij installateur</a></li>
-        <li><a href="https://homezero.ai/use-cases/airco-installateur" target="_blank" rel="noopener">Use case: airco installateur</a></li>
-        <li><a href="https://homezero.ai/use-cases/fabrikanten" target="_blank" rel="noopener">Use case: fabrikanten</a> · <a href="https://homezero.ai/use-cases/groothandels" target="_blank" rel="noopener">groothandels</a> · <a href="https://homezero.ai/b2b2c" target="_blank" rel="noopener">B2B2C</a></li>
-        <li><a href="https://homezero.ai/blog/samenwerking-tdi500-en-homezero-is-een-feit" target="_blank" rel="noopener">Blog: TDI500 partnership</a> · <a href="https://homezero.ai/blog/huisscan-ari-oplossing-voor-schouw-knelpunt-installateur" target="_blank" rel="noopener">Huisscan Ari</a></li>
-        <li><a href="https://www.installatie.nl/nieuws/platform-homezero-haalt-investering-binnen/" target="_blank" rel="noopener">Installatie.nl: HomeZero raises investment (ANWB as first major client)</a></li>
-        <li><a href="https://www.anwbzon.nl/" target="_blank" rel="noopener">ANWB Zon</a></li>
+      <p class="small muted">All 58 pages listed in homezero.ai's sitemap and llms.txt were read on 23 Nov 2026. The most relevant:</p>
+      <ul style="margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px" class="small">
+        <li><a href="https://homezero.ai/" target="_blank" rel="noopener">Home</a> and <a href="https://homezero.ai/b2b2cs" target="_blank" rel="noopener">B2B2C</a>: pricing, implementation FAQ, Homerun definition, GO/PRO/OPS</li>
+        <li><a href="https://homezero.ai/project-pico" target="_blank" rel="noopener">Project Pico</a> and <a href="https://homezero.ai/solutions.html" target="_blank" rel="noopener">Solutions</a>: modules, services, roadmap</li>
+        <li><a href="https://homezero.ai/installatiebedrijven.html" target="_blank" rel="noopener">Installatiebedrijven</a>: partnership route (assessment, workshops, paid pilot), markets</li>
+        <li>Use cases: <a href="https://homezero.ai/use-cases/zonnepaneel-installateur" target="_blank" rel="noopener">solar</a>, <a href="https://homezero.ai/use-cases/warmtepomp-installateur" target="_blank" rel="noopener">heat pump</a>, <a href="https://homezero.ai/use-cases/thuisbatterij-installateur" target="_blank" rel="noopener">battery</a>, <a href="https://homezero.ai/use-cases/duurzame-totaal-installateur" target="_blank" rel="noopener">all-round</a>, <a href="https://homezero.ai/use-cases/installatiebedrijven" target="_blank" rel="noopener">installation companies</a>, <a href="https://homezero.ai/use-cases/verenigingen" target="_blank" rel="noopener">associations</a>, <a href="https://homezero.ai/use-cases/vergelijkers" target="_blank" rel="noopener">comparison sites</a></li>
+        <li>Blog: <a href="https://homezero.ai/blog/conversational-intake-koper-intentie" target="_blank" rel="noopener">Conversational intake</a>, <a href="https://homezero.ai/blog/data-gedreven-groei-installatiebedrijf-platform-pico" target="_blank" rel="noopener">Data-driven growth / Homerun Dashboard</a>, <a href="https://homezero.ai/blog/huisscan-ari-oplossing-voor-schouw-knelpunt-installateur" target="_blank" rel="noopener">Huisscan Ari</a>, <a href="https://homezero.ai/blog/samenwerking-tdi500-en-homezero-is-een-feit" target="_blank" rel="noopener">TDI500</a>, <a href="https://homezero.ai/blog/homezero-haalt-investering-op-bij-kairos-voor-europese-groei" target="_blank" rel="noopener">Kairos (client list incl. ANWB)</a></li>
+        <li><a href="https://homezero.ai/vacatures/customer-success-specialist-nederland" target="_blank" rel="noopener">Customer Success Specialist vacancy</a>: who runs implementations</li>
       </ul>
     </div>
   </section>
 </div>
 
 <script>
-/* ---------- Plan library ---------- */
+/* ===== Plan library: waves follow HomeZero's GO → PRO → OPS layering ===== */
 const OWN={C:"Customer",H:"HomeZero",J:"Joint"};
+// item: [text, owner, applies(b/s/l), module, flags{gate,hx,ms,measure}, note]
 const PHASES=[
- {id:"P0",name:"Discovery & business case",goal:"Agree what success looks like before anything is configured.",items:[
-  ["Kick-off with sponsor, project lead and HomeZero customer success","J","b","Governance"],
-  ["Map today's lead-to-install process and tools (Excel, mail, WhatsApp, CRM)","J","b","Process"],
-  ["Record baseline KPIs: leads, conversion, quote time, inspection visits, lead-to-install days","C","b","KPIs"],
-  ["Choose measures for launch (e.g. solar + home battery)","C","b","Scope"],
-  ["Define service areas (werkgebieden) and weekly install capacity","C","b","Werkgebieden"],
-  ["Map partner installer network, regions and SLAs","C","l","Network"],
-  ["DPIA and processor agreement for member data","C","l","Privacy"],
-  ["Sign implementation plan and success criteria","J","b","Governance",1]]},
- {id:"P1",name:"Platform foundation",goal:"Pico set up in your brand, with your products, prices and people.",items:[
-  ["Tenant and test/production environments provisioned","H","b","Platform"],
-  ["White-label branding: logo, colours, domain, email sender","H","b","White-label"],
-  ["Users and roles: sales, planner, monteurs, admin","C","b","Users"],
-  ["Single sign-on connected to the corporate identity provider","H","l","Security"],
-  ["Product catalogue with panels, inverters, batteries, prices and margins","C","b","Catalogus"],
-  ["Calculation models tuned: yield, savings, payback period","J","b","Rekenmodellen"],
-  ["Partner installers created as organisations with their own regions","H","l","Network"],
-  ["Foundation sign-off","J","b","Governance",1]]},
- {id:"P2",name:"Lead-to-quote funnel",goal:"Turn website visitors into qualified, quote-ready leads.",items:[
-  ["Questionnaire widget live on website or campaign landing page","H","b","Vragenlijst Widget"],
-  ["Lead flows per measure with qualification questions","J","b","Lead Flows"],
-  ["Lead filter rules: postcode in service area, roof and technical feasibility","J","b","Lead Filter"],
-  ["Home scan: customer uploads photos of roof, meter cupboard and heating","H","b","Huisscan / AI Videoscan"],
-  ["Quote templates with options, terms and conditions","C","b","Offerte Module"],
-  ["Customer messages: confirmation, reminders, follow-ups","C","b","Communicatie"],
-  ["Deposit and financing step in the quote flow","J","b","Aanbetaling / Financiering"],
-  ["Automation: follow up when a quote is not opened within 3 days","J","b","Sales Automations"],
-  ["Lead routing to partner installers by region and capacity","H","l","Lead Management"],
-  ["Funnel tested end to end with 10 test leads","J","b","Test",1]]},
- {id:"P3",name:"Operations",goal:"The right monteur, with the right papers and tools, on the right day.",items:[
-  ["Planning rules: job sequence and duration per measure","C","b","Planning"],
+ {id:"W0",code:"START",name:"Assess & design",goal:"Agree the Homerun target, the launch measure and the baseline before anything is built.",items:[
+  ["Assessment of today's customer journey and Pico demo","J","b","Assessment"],
+  ["Proposition workshop: measures, products, prices and calculations","J","b","Workshop"],
+  ["Choose 1–3 launch measures (the entry package covers 3)","C","b","Scope"],
+  ["Capture the Homerun baseline: last 3 months of visitors, leads, deals, installs, sales cycle","C","b","Baseline",{measure:1}],
+  ["Agree targets and book the 30/60/90-day value reviews","J","b","Success plan",{measure:1}],
+  ["Decide: keep the current CRM/ERP and integrate, or move fully into Pico","J","b","Architecture"],
+  ["Select pilot partner installers and agree a lead-handover SLA","C","l","Network"],
+  ["Paid pilot scope, region and success criteria signed","J","l","Pilot",{gate:1}],
+  ["Success plan signed: targets, owners, review dates","J","s","Success plan",{gate:1}]]},
+ {id:"W1",code:"GO",name:"Lead flows live",goal:"The first qualified lead from the new flow within weeks, not months.",items:[
+  ["Tracking and Homerun Dashboard live before launch","H","b","Homerun Dashboard",{measure:1}],
+  ["White-label set-up: brand, domain, email sender","H","b","White-label"],
+  ["Lead flow per launch measure configured","H","b","Lead Flows"],
+  ["Calculation models with own prices: yield, savings, payback","J","b","Rekenmodellen",{hx:1}],
+  ["Lead filter: service area, technical and financial feasibility","J","b","Lead Filter"],
+  ["Home scan / photo module: roof, meter cupboard, boiler, heating system","H","b","Huisscan",{hx:1},"Use the photo module now. Huisscan Ari (AI + AR) is still in development, so keep it off the critical path."],
+  ["Intake shows an indicative price before asking for contact details","J","b","Vragenlijst",{hx:1}],
+  ["Every technical question has an \"I don't know\" option","J","b","Vragenlijst",{hx:1}],
+  ["Reassurance above the contact step: no obligation, call within 1 working day","J","b","Vragenlijst",{hx:1}],
+  ["Website Widget placed on site and landing pages","C","b","Website Widget"],
+  ["Member landing page and campaign under own brand","C","l","White-label",{hx:1}],
+  ["Auto-matching to partners by area, certification and capacity","H","l","Netwerkbeheer"],
+  ["Leads handed to partners only when the dossier is technically complete","H","l","Lead Management"],
+  ["First qualified lead received through Pico","J","b","Milestone",{gate:1,ms:"lead"}]]},
+ {id:"W2",code:"PRO",name:"Sales & quotes",goal:"Turn qualified leads into signed deals, faster.",items:[
+  ["Sales CRM: lead statuses, owners and follow-up rules","J","b","Sales CRM"],
+  ["Product catalogue and quote templates with e-sign","C","b","Offerte Module"],
+  ["Automation: contact every new lead within 1 working day","J","b","Sales Automations",{hx:1}],
+  ["Automation: follow up quotes not opened within 3 days","J","b","Sales Automations"],
+  ["Mail and WhatsApp templates for each status change","C","b","Communicatie",{hx:1}],
+  ["Deposit and financing step in the quote flow","J","b","Aanbetaling / Financiering",{hx:1}],
+  ["Remote inspection first; physical visit only when the scan is inconclusive","J","b","Schouwformulieren"],
+  ["Integration with current CRM/ERP, or import of open pipeline","H","b","Integraties"],
+  ["Partner reporting: lead status and conversion per partner","H","l","Lead Management"],
+  ["First e-signed quote from a Pico lead","J","b","Milestone",{gate:1,ms:"deal"}]]},
+ {id:"W3",code:"OPS",name:"Planning & field",goal:"Install right first time, with no wasted trips.",items:[
+  ["Planning board rules per measure and region","C","b","Planning"],
   ["Monteur skills, certificates and tools registered","C","b","Planning"],
-  ["Monteur app on devices, tested offline on a roof","C","b","Monteur app"],
-  ["Inspection forms digitised","J","b","Schouwformulieren"],
-  ["Project statuses from signed deal to completed install","J","b","Project management"],
-  ["Asset registration after install: serial numbers, warranty","C","b","Asset management"],
-  ["Partner capacity calendar and SLA dashboard","H","l","Capacity"],
-  ["Ops dry run: one real job planned and executed in Pico","J","b","Test",1]]},
- {id:"P4",name:"Integrations & data",goal:"One source of truth, no double entry.",items:[
-  ["Integration scope agreed (CRM/ERP, accounting, suppliers)","J","b","Integrations"],
-  ["Invoicing export to accounting package","H","s","Integrations"],
-  ["Connector to member CRM / ERP","H","l","Integrations"],
-  ["Open leads and pipeline imported","C","b","Data"],
-  ["Conversion tracking on the funnel (web analytics)","C","b","Analytics"],
-  ["Reporting per region and partner installer","H","l","Analytics"],
-  ["Integration test sign-off","J","b","Test",1]]},
- {id:"P5",name:"Training & pilot",goal:"People trust the new flow before customers see it.",items:[
-  ["Train sales and advisors on lead and quote flow","H","b","Training"],
-  ["Train planners and monteurs","H","b","Training"],
-  ["User acceptance test with real cases","C","b","Test"],
-  ["Partner installer training sessions","H","l","Network"],
-  ["Pilot: one measure in one region for 2 weeks","J","b","Pilot"],
-  ["Go/no-go decision","J","b","Governance",1]]},
- {id:"P6",name:"Go-live & hypercare",goal:"Switch over cleanly and fix issues fast.",items:[
-  ["Website traffic switched to the Pico funnel","C","b","Go-live"],
-  ["Old process frozen: no new leads in Excel or mail","C","b","Adoption"],
-  ["Daily hypercare stand-up for the first 2 weeks","J","b","Support"],
-  ["Member campaign launched","C","l","Marketing"],
-  ["First KPI review against baseline","J","b","KPIs",1]]},
- {id:"P7",name:"Optimise & scale",goal:"Grow revenue per customer and per monteur.",items:[
-  ["Monthly KPI review and funnel tweaks","J","b","KPIs"],
-  ["Add next measure (home battery, heat pump or insulation)","J","b","Scope"],
-  ["Energy-hub configurator for multi-measure plans","H","b","Configurator"],
-  ["AI advisors for first-line customer questions","H","b","AI Adviseurs"],
+  ["Field App on devices, with home-scan photos visible on site","C","b","Field App"],
+  ["Digital handover with photos and checklist","C","b","Field App",{hx:1}],
+  ["Project statuses from signed deal to paid invoice","J","b","Project Management"],
+  ["Asset registration: serial numbers and warranty","C","b","Asset Management"],
+  ["Partner capacity and SLA monitoring","H","l","Netwerkbeheer"],
+  ["First Homerun: lead → signed → installed first time right","J","b","Milestone",{gate:1,ms:"homerun"}]]},
+ {id:"W4",code:"GROW",name:"Measure & scale",goal:"Prove the result, then improve a little every month.",items:[
+  ["Day-30 value review against the baseline","J","b","Value review",{measure:1}],
+  ["First conversion experiment on the funnel","H","b","Groei Optimalisatie"],
+  ["Day-60 value review; adjust targets","J","b","Value review",{measure:1}],
+  ["Homeowner satisfaction (NPS) measured after each install","H","b","Kwaliteit Management",{hx:1}],
+  ["Monthly look at the biweekly Pico releases; switch on useful features","C","b","Platform"],
+  ["Add the next measure or combined plans via the energy-hub configurator","J","b","Configurator"],
+  ["Offer spare capacity or pick up jobs in the capacity marketplace","C","s","Marktplaats"],
   ["Roll out to all regions and partner installers","J","l","Network"],
-  ["Offer spare capacity or pick up jobs via the capacity marketplace","C","s","Capacity"],
-  ["Quarterly business review with HomeZero","J","b","Governance",1]]}
+  ["Day-90 review: targets met and scale decision taken","J","b","Milestone",{gate:1,ms:"review",measure:1}]]}
 ];
+const MS_LABEL={lead:"First qualified lead",deal:"First e-signed quote",homerun:"First Homerun",review:"Day-90 value review"};
 const VALUE={
- P2:"Qualified leads arrive around the clock; out-of-area and unsuitable roofs are filtered before anyone calls.",
- P3:"Planners stop puzzling in spreadsheets; monteurs arrive with photos and the right parts, so fewer return visits.",
- P4:"Sales, planning and finance work from one record; no re-typing into the accounting package or CRM.",
- P6:"First hard numbers against the baseline: conversion, quote speed, lead-to-install time.",
- P7:"Cross-selling extra measures raises revenue per household; capacity is used across the network."
+ W1:"Qualified leads arrive around the clock; homes outside the area or technically unsuitable are filtered before anyone calls or drives out.",
+ W2:"Quotes go out the same day with e-sign; follow-ups run automatically, so fewer leads go cold.",
+ W3:"Monteurs arrive with photos and the right parts; fewer return visits and a digital handover.",
+ W4:"Hard numbers against the baseline, and a scale decision based on them."
 };
 
-/* ---------- Customers & scenarios (fictional, illustrative) ---------- */
+/* ===== Customers (fictional) ===== */
 const CUSTOMERS={
  small:{
   label:"Small installer",name:"Zonnig Installatie B.V.",
-  kind:"Regional solar & battery installer · fictional example",
-  facts:[["12 FTE","4 monteur teams"],["~70 leads/mo","from website & referrals"],["Utrecht + Gooi","service area"],["Solar + battery","measures at launch"]],
-  lede:"Zonnig is a family-run installer that grew fast on the solar boom and now drowns in its own admin. Leads land in a shared inbox, quotes are built in Excel, and the planner keeps the week in her head and a WhatsApp group.",
+  kind:"Regional solar & home-battery installer · fictional example",
+  facts:[["12 FTE","4 monteur teams"],["~4,000 visits/mo","on the website"],["Utrecht + Gooi","service area"],["Solar + battery","launch measures"]],
+  lede:"Zonnig is a family-run installer that grew on the solar boom and now drowns in its own admin. Leads land in a shared inbox, quotes are built in Excel, and the planner keeps the week in her head and a WhatsApp group.",
   story:[
-   "Since the end of net metering was announced, the mix has shifted: customers ask about home batteries and want to know the payback before anyone visits. Every lead still triggers a site inspection, so two people spend a third of their week driving to roofs that turn out to be unsuitable.",
-   "Zonnig chooses Pico for three reasons: the questionnaire widget and lead filter stop bad leads at the door, the home scan replaces most first visits, and the battery calculation model makes the business case clear to the customer. The ambition is modest and concrete: answer every lead the same day, send a quote within a day of the home scan, and free the planner from rebuilding the schedule every morning."
+   "Since the end of net metering was announced, customers ask about home batteries and want to know the payback before anyone visits. Every lead still triggers a site visit, so two people spend a third of their week driving to roofs that turn out to be unsuitable or to customers who were only browsing.",
+   "Zonnig chooses Pico for the GO layer first: a widget with an indicative price and a battery business case, a lead filter, and a photo-based home scan. Success is defined up front in Homeruns: more customers installed right first time per month, with less time spent on hopeless leads."
   ],
-  kpis:[
-   {id:"resp",name:"Lead response time",unit:"h",base:24,target:2,lever:"Lead Flows + Communicatie"},
-   {id:"v2l",name:"Visitor → lead conversion",unit:"%",base:1.5,target:2.2,lever:"Vragenlijst Widget"},
-   {id:"l2d",name:"Lead → deal conversion",unit:"%",base:18,target:23,lever:"Rekenmodellen + Offerte"},
-   {id:"visits",name:"Inspection visits per sale",unit:"",base:1.0,target:0.4,lever:"Huisscan / AI Videoscan"},
-   {id:"quote",name:"Quote turnaround",unit:"days",base:5,target:1,lever:"Offerte Module"},
-   {id:"plan",name:"Planner hours per week",unit:"h",base:16,target:6,lever:"Planning + Monteur app"}
+  fee:{impl:2500,month:750,margin:1800,marginLabel:"Gross margin per Homerun (€)"},
+  funnel:[
+   {id:"vis",name:"Website visitors",base:4000,mult:{claims:1,half:1},lever:"Marketing (unchanged)"},
+   {id:"lead",name:"Leads",base:60,mult:{claims:1.3,half:1.15},lever:"Website Widget + Lead Flows"},
+   {id:"qual",name:"Qualified leads",base:36,mult:{claims:2.17,half:1.6},lever:"Lead Filter + Huisscan",sub:"after filtering hopeless leads"},
+   {id:"deal",name:"Signed deals",base:11,mult:{claims:1.55,half:1.27},lever:"Rekenmodellen + Offerte e-sign"},
+   {id:"hr",name:"Homeruns",base:9,mult:{claims:1.78,half:1.39},lever:"Planning + Field App",sub:"installed first time right"}
+  ],
+  extra:[
+   {id:"cycle",name:"Sales cycle",unit:"days",base:35,mult:{claims:.6,half:.8},lever:"Rekenmodellen + Automations",lowerBetter:1},
+   {id:"visits",name:"Site visits per signed deal",unit:"",base:2.2,mult:{claims:.5,half:.75},lever:"Huisscan / photo module",lowerBetter:1},
+   {id:"resp",name:"First response time",unit:"h",base:24,mult:{claims:.17,half:.5},lever:"Sales Automations",lowerBetter:1}
   ],
   scenarios:{
-   s1:{name:"Sales-first quick start",weeks:14,week:5,
-    sched:{P0:[0,1],P1:[1,2],P2:[2,3],P4:[3,3],P5:[5,1.5],P6:[6.5,1.5],P3:[8,3],P7:[11,3]},
-    seed:{P0:1,P1:1,P2:.9,P4:.6,P5:0,P6:0,P3:0,P7:0},
-    kpi:{resp:12,v2l:1.6,l2d:18,visits:1.0,quote:3,plan:16},
-    summary:"Go live with the sales funnel in about 8 weeks, then add planning and the monteur app once the new flow is stable.",
-    narrative:["Zonnig wants results before the spring peak. The team launches the questionnaire widget, lead filter, home scan and quote module first, keeps the WhatsApp planning for now, and adds Operations after go-live.","This gets value early from the biggest pain (slow, unqualified leads) and keeps the change small for monteurs. The cost is a few weeks of double work between Pico and the old planning sheet."],
-    risks:[["Planner keeps the old sheet longer than planned, so the ops benefits slip","m"],["Battery calculation model not tuned to Zonnig's prices before launch","h"],["Only one person on the customer side; holidays stall decisions","m"]]},
-   s2:{name:"Full platform in one go",weeks:16,week:7,
-    sched:{P0:[0,1],P1:[1,2],P2:[2,4],P3:[3,4],P4:[4,4],P5:[8,2],P6:[10,2],P7:[12,4]},
-    seed:{P0:1,P1:1,P2:.9,P3:.9,P4:.85,P5:0,P6:0,P7:0},
-    kpi:{resp:6,v2l:1.7,l2d:19,visits:0.8,quote:3,plan:14},
-    summary:"Sales and operations go live together after about 12 weeks, with one switch-over moment for the whole team.",
-    narrative:["Zonnig runs sales and operations through Pico from day one of go-live. Monteurs get the app with the home scan photos, the planner works from Pico's job sequence, and invoices export to the accounting package.","One clean cut-over means no double systems, but it needs the monteurs on board early and a quieter month to train them."],
-    risks:[["Monteurs resist the app if training falls in a busy week","h"],["Accounting export needs a custom mapping","m"],["Scope creep: heat pumps added before solar is stable","m"]]},
-   s3:{name:"Peak-season squeeze",weeks:16,week:8,
-    sched:{P0:[0,1],P1:[1,2],P2:[2,4],P3:[3,4],P4:[4,4],P5:[8,2],P6:[10,2],P7:[12,4]},
-    seed:{P0:1,P1:.86,P2:.5,P3:.13,P4:.29,P5:0,P6:0,P7:0},
-    kpi:{resp:20,v2l:1.5,l2d:18,visits:1.0,quote:5,plan:16},
-    summary:"Same full-platform plan, but a sudden rush of battery orders pulls the team onto roofs. The tracker shows the slip early.",
-    narrative:["Halfway through, a subsidy announcement triples battery requests. The planner and owner are back on site, catalogue and planning set-up stall, and the funnel test keeps moving.","This scenario shows how the tracker should be used: the health tile turns amber, and the right response is to re-scope (launch sales first) rather than push the go-live date."],
-    risks:[["Customer team has no time for configuration during peak","h"],["Go-live date fixed in the contract, so pressure to skip the pilot","h"],["Product catalogue incomplete: quotes still made in Excel","m"]]}
+   s1:{name:"Fast start: GO in 2 weeks",days:90,day:20,
+    sched:{W0:[0,5],W1:[3,11],W2:[12,16],W3:[28,30],W4:[30,60]},
+    ms:{lead:14,deal:28,homerun:58,review:90},actual:{lead:12},
+    seed:{W0:1,W1:1,W2:.5,W3:0,W4:0},
+    cur:{vis:4100,lead:72,qual:50,deal:12,hr:9,cycle:30,visits:1.6,resp:6},
+    summary:"Lead flows live in two weeks on top of the current tools; quotes, planning and field app follow.",
+    narrative:["Zonnig keeps its accounting package and starts with the GO layer: widget, lead filter, calculation models and the photo-based home scan. The first qualified lead arrives on day 12.","PRO and OPS follow while the funnel already produces better leads, so the team sees results before it is asked to change how it plans and installs."],
+    risks:[["Baseline only partly available because old leads lived in a shared inbox","h"],["Battery business case not tuned to Zonnig's prices before launch","m"],["Planner keeps the WhatsApp schedule longer than planned","m"]]},
+   s2:{name:"All-in switch to Pico",days:90,day:35,
+    sched:{W0:[0,7],W1:[5,16],W2:[10,25],W3:[20,30],W4:[50,40]},
+    ms:{lead:21,deal:35,homerun:50,review:90},actual:{lead:19,deal:33},
+    seed:{W0:1,W1:1,W2:.8,W3:.5,W4:0},
+    cur:{vis:4000,lead:75,qual:56,deal:14,hr:10,cycle:27,visits:1.2,resp:4},
+    summary:"Zonnig replaces Excel, the shared inbox and WhatsApp planning with Pico as CRM and ERP in one go.",
+    narrative:["Zonnig moves sales and operations into Pico together: CRM, e-signed quotes, the planning board and the field app with the home-scan photos.","One switch means no double systems, but it asks more from the monteurs early. The plan protects the first value milestone by putting lead flows live before the operations work peaks."],
+    risks:[["Monteurs resist the app if training falls in a busy week","h"],["Data migration from Excel takes longer than planned","m"],["Too many changes at once; the team loses sight of the Homerun target","m"]]},
+   s3:{name:"Peak-season squeeze",days:90,day:40,
+    sched:{W0:[0,7],W1:[5,16],W2:[10,25],W3:[20,30],W4:[50,40]},
+    ms:{lead:21,deal:35,homerun:50,review:90},actual:{lead:30},
+    seed:{W0:.78,W1:.71,W2:.3,W3:0,W4:0},uncheck:["W0-3"],
+    cur:{vis:5200,lead:70,qual:40,deal:12,hr:9,cycle:34,visits:2.0,resp:18},
+    summary:"Same all-in plan, but a rush of battery orders pulls the team onto roofs. The tracker shows the slip early.",
+    narrative:["A subsidy announcement triples battery requests. The owner and planner are back on site, the success plan was never signed and the baseline is incomplete. The first lead came in 9 days late.","This scenario shows the right response: freeze the OPS wave, finish the lead filter and automations so the rush is qualified automatically, and move the first Homerun date rather than skipping the pilot."],
+    risks:[["No signed success plan: nobody can say whether the rush is a success","h"],["Lead filter not live, so the extra demand is not qualified","h"],["Response time slips back to almost a day","m"]]}
   }
  },
  large:{
   label:"Large B2B2C",name:"LedenZon",
   kind:"National member organisation's solar programme, modelled on an ANWB Zon-type set-up · fictional example",
-  facts:[["4M+","members reached"],["~2,000 leads/mo","from member campaigns"],["25 partners","certified installers"],["Solar → battery & heat pump","measure roadmap"]],
+  facts:[["4M+","members reached"],["~60,000 visits/mo","on the member portal"],["25 partners","certified installers"],["Solar → battery & heat pump","measure roadmap"]],
   lede:"LedenZon sells solar panels to members of a national association under its own trusted brand. It does not install anything itself: 25 certified partner installers do the work, region by region.",
   story:[
-   "The programme grew from a campaign into a business. Members expect the brand's service level, but leads are spread over partners by email, quality varies, and nobody can say how long a member waits from request to working panels. Partners complain they get leads outside their area or for roofs that turn out to be unsuitable.",
-   "LedenZon uses Pico as a white-label platform: members get the roof scan, advice and online inspection under the LedenZon brand; partner installers get qualified, located leads and plan the work in Pico; the programme team sees conversion and lead time per partner and region. ANWB Zon is a public HomeZero reference for exactly this model of advice, roof scan, online inspection and installer."
+   "Members expect the brand's service level, but leads go to partners by email, quality varies and nobody can say how long a member waits from request to working panels. Partners complain about leads outside their area or for roofs that turn out to be unsuitable, and the programme cannot show its board what it delivers.",
+   "LedenZon uses Pico as a white-label platform: members get a roof scan, an indicative price and an online inspection under the LedenZon brand; partners only receive technically complete dossiers in their area; and the programme team reports Homeruns per region and partner. HomeZero lists ANWB among its clients for this advice, roof scan, online inspection and installer model."
   ],
-  kpis:[
-   {id:"leads",name:"Qualified leads per month",unit:"",base:1200,target:2000,lever:"Lead Flows + Lead Filter"},
-   {id:"l2d",name:"Lead → deal conversion",unit:"%",base:9,target:13,lever:"Rekenmodellen + AI Adviseurs"},
-   {id:"filt",name:"Unsuitable leads filtered before routing",unit:"%",base:0,target:25,lever:"Lead Filter"},
-   {id:"remote",name:"Inspections done remotely",unit:"%",base:15,target:65,lever:"Huisscan / AI Videoscan"},
-   {id:"l2i",name:"Lead → install lead time",unit:"days",base:80,target:45,lever:"Planning + Capacity"},
-   {id:"util",name:"Partner capacity used",unit:"%",base:60,target:85,lever:"Lead routing + Capacity"}
+  fee:{impl:5000,month:4000,margin:450,marginLabel:"Programme margin per Homerun (€)"},
+  funnel:[
+   {id:"vis",name:"Portal visitors",base:60000,mult:{claims:1,half:1},lever:"Member campaigns"},
+   {id:"lead",name:"Leads",base:1500,mult:{claims:1.3,half:1.15},lever:"Lead Flows + Widget"},
+   {id:"qual",name:"Complete dossiers",base:900,mult:{claims:1.73,half:1.36},lever:"Lead Filter + Huisscan",sub:"handed to partners"},
+   {id:"deal",name:"Signed deals",base:135,mult:{claims:1.56,half:1.28},lever:"Rekenmodellen + matching"},
+   {id:"hr",name:"Homeruns",base:115,mult:{claims:1.7,half:1.35},lever:"Netwerkbeheer + Field App",sub:"installed first time right"}
+  ],
+  extra:[
+   {id:"cycle",name:"Request → install",unit:"days",base:80,mult:{claims:.6,half:.8},lever:"Matching + Planning",lowerBetter:1},
+   {id:"remote",name:"Inspections done remotely",unit:"%",base:15,mult:{claims:4.3,half:2.7},lever:"Huisscan / AI Videoscan"},
+   {id:"util",name:"Partner capacity used",unit:"%",base:60,mult:{claims:1.4,half:1.2},lever:"Capacity-aware routing"}
   ],
   scenarios:{
-   l1:{name:"Pilot region, then national",weeks:24,week:9,
-    sched:{P0:[0,3],P1:[2,4],P2:[4,6],P3:[5,6],P4:[3,8],P5:[10,3],P6:[13,3],P7:[16,8]},
-    seed:{P0:1,P1:1,P2:.8,P3:.6,P4:.75,P5:0,P6:0,P7:0},
-    kpi:{leads:1250,l2d:9,filt:8,remote:20,l2i:78,util:61},
-    summary:"Launch with 4 partners in one region, prove the KPIs, then roll out to all 25 partners over 8 weeks.",
-    narrative:["LedenZon starts in the province with the best-performing partners. The member funnel, lead filter and routing go live there first, with weekly KPI reviews against the baseline.","Only when conversion and lead time beat the baseline does the roll-out continue region by region. Slower to reach full scale, but every partner joins a proven flow."],
-    risks:[["Pilot region not representative (rural roofs, fewer apartments)","m"],["Partners outside the pilot keep getting email leads and lose patience","m"],["CRM connector delayed by the member organisation's IT release calendar","h"]]},
-   l2:{name:"National big bang",weeks:18,week:10,
-    sched:{P0:[0,2],P1:[1,3],P2:[3,5],P3:[3,5],P4:[2,7],P5:[8,2],P6:[10,2],P7:[12,6]},
-    seed:{P0:1,P1:.88,P2:.5,P3:.25,P4:.29,P5:0,P6:0,P7:0},
-    kpi:{leads:1200,l2d:9,filt:0,remote:15,l2i:80,util:60},
-    summary:"All 25 partners and the national member campaign go live on one date, tied to a spring marketing push.",
-    narrative:["The marketing calendar sets the date: a national member mailing in March. Everything has to be live for all partners at once.","At week 10 the tracker shows the cost of that choice: SSO and the CRM connector are late, partner training has not started, and the go/no-go gate is two weeks away. The decision on the table is whether to move the campaign or fall back to a pilot region."],
-    risks:[["Campaign date fixed before the integration plan was known","h"],["25 partners trained in 2 weeks; quality of adoption varies","h"],["Lead peak after mailing exceeds partner capacity","m"]]},
-   l3:{name:"Add battery & heat pump",weeks:15,week:4,
-    sched:{P0:[0,2],P1:[1,2],P2:[2,5],P3:[4,4],P4:[3,4],P5:[7,2],P6:[9,2],P7:[11,4]},
-    seed:{P0:1,P1:1,P2:.4,P3:0,P4:.3,P5:0,P6:0,P7:0},
-    kpi:{leads:1900,l2d:12,filt:22,remote:60,l2i:50,util:80},
-    summary:"Solar already runs on Pico. Now the programme adds home batteries and hybrid heat pumps through the energy-hub configurator.",
-    narrative:["With solar stable, LedenZon wants a larger share of each household's energy transition. Members can now build a combined plan (solar + battery, or a hybrid heat pump) in the energy-hub configurator, which checks the measures fit together.","Most of the platform exists, so the work is in new calculation models, heat pump inspection questions and recruiting partners certified for heat pumps."],
-    risks:[["Too few partners certified for heat pumps in some regions","h"],["Battery payback models change with energy tariffs","m"],["Existing solar KPIs dip while teams learn the new measures","m"]]}
+   l1:{name:"Paid pilot, then scale",days:150,day:60,
+    sched:{W0:[0,21],W1:[14,21],W2:[28,28],W3:[35,35],W4:[60,90]},
+    ms:{lead:35,deal:56,homerun:90,review:150},actual:{lead:33,deal:55},
+    seed:{W0:1,W1:1,W2:.9,W3:.55,W4:.1},
+    cur:{vis:61000,lead:1700,qual:1150,deal:166,hr:130,cycle:70,remote:35,util:68},
+    summary:"A paid pilot with 4 partners in one province proves the Homerun numbers, then the programme scales to all 25.",
+    narrative:["Following HomeZero's partnership route, LedenZon starts with an assessment, two proposition workshops and a paid pilot in the province with the strongest partners. Pilot success criteria are signed before anything is built.","The member funnel goes live for that province first. Only when the pilot beats the baseline on complete dossiers and lead-to-install time does the roll-out continue, region by region."],
+    risks:[["Pilot region not representative (rural roofs, few apartments)","m"],["Partners outside the pilot keep receiving email leads and lose patience","m"],["Member CRM connector delayed by the association's IT release calendar","h"]]},
+   l2:{name:"National big bang",days:120,day:55,
+    sched:{W0:[0,14],W1:[10,35],W2:[20,35],W3:[25,40],W4:[65,55]},
+    ms:{lead:45,deal:60,homerun:90,review:120},actual:{},
+    seed:{W0:.7,W1:.43,W2:.2,W3:0,W4:0},uncheck:["W1-0"],
+    cur:{vis:60000,lead:1500,qual:900,deal:135,hr:115,cycle:80,remote:15,util:60},
+    summary:"All 25 partners and a national member mailing go live on one date, skipping the pilot.",
+    narrative:["The marketing calendar set the date: a national member mailing in March. Everything had to be live for all partners at once, so the pilot was skipped.","At day 55 the tracker shows the cost: no first lead yet, pilot criteria never signed and partner matching not configured. The decision on the table is whether to move the mailing or fall back to a pilot region."],
+    risks:[["Campaign date fixed before the integration plan was known","h"],["25 partners onboarded in two weeks; adoption quality varies","h"],["Lead peak after the mailing exceeds partner capacity","m"]]},
+   l3:{name:"Add battery & heat pump",days:90,day:25,
+    sched:{W0:[0,10],W1:[7,18],W2:[14,21],W3:[21,28],W4:[45,45]},
+    ms:{lead:25,deal:35,homerun:60,review:90},actual:{lead:21},
+    seed:{W0:1,W1:.93,W2:.4,W3:0,W4:0},
+    base:{vis:64000,lead:2100,qual:1500,deal:195,hr:170,cycle:52,remote:60,util:80},
+    cur:{vis:65000,lead:2250,qual:1610,deal:214,hr:184,cycle:50,remote:62,util:82},
+    summary:"Solar already runs on Pico. Now home batteries and hybrid heat pumps are added through the energy-hub configurator.",
+    narrative:["With solar stable, LedenZon wants a bigger share of each household's energy transition. Members can now combine measures in the energy-hub configurator, which checks they fit together in the home.","Most of the platform exists, so the work is in new calculation models, heat pump scan questions (boiler, heating system, meter cupboard) and finding partners certified for heat pumps."],
+    risks:[["Too few heat-pump-certified partners in some regions","h"],["Battery payback models move with energy tariffs","m"],["Solar KPIs dip while teams learn the new measures","m"]]}
   }
  }
 };
 
-/* ---------- State ---------- */
-const LS="pico-impl-v1";
-let cust="small", scen="s1", tab="overview", ownerFilter="all", hideDone=false;
-let state={}; // key -> {checked:{}, kpi:{}, week}
-function load(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);state=o.state||{};cust=o.cust||cust;scen=o.scen||scen;tab=o.tab||tab;}}catch(e){}}
-function save(){try{localStorage.setItem(LS,JSON.stringify({state,cust,scen,tab}))}catch(e){}}
+/* ===== State ===== */
+const LS="pico-impl-v2";
+let cust="small",scen="s1",tab="overview",ownerFilter="all",hideDone=false,hxOnly=false,preset="claims";
+let state={};
+function load(){try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s);state=o.state||{};cust=o.cust||cust;scen=o.scen||scen;tab=o.tab||tab;preset=o.preset||preset;}}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify({state,cust,scen,tab,preset}))}catch(e){}}
 const key=()=>cust+":"+scen;
-const C=()=>CUSTOMERS[cust], S=()=>C().scenarios[scen];
-const applies=(it)=>it[2]==="b"||(it[2]==="s"&&cust==="small")||(it[2]==="l"&&cust==="large");
-const itemId=(p,i)=>p.id+"-"+i;
-function phaseItems(p){return p.items.map((it,i)=>({id:itemId(p,i),text:it[0],own:it[1],mod:it[3],gate:!!it[4],raw:it})).filter(x=>applies(x.raw))}
+const C=()=>CUSTOMERS[cust],S=()=>C().scenarios[scen];
+const applies=a=>a==="b"||(a==="s"&&cust==="small")||(a==="l"&&cust==="large");
+function phaseItems(p){return p.items.map((it,i)=>({id:p.id+"-"+i,text:it[0],own:it[1],ap:it[2],mod:it[3],f:it[4]||{},note:it[5]})).filter(x=>applies(x.ap));}
 function seedState(){
-  const sc=S(), checked={};
-  PHASES.forEach(p=>{const its=phaseItems(p);const n=Math.round((sc.seed[p.id]||0)*its.length);
-    // gates are completed only when the whole phase is
-    let k=0; its.forEach(it=>{ if(!it.gate && k<n){checked[it.id]=true;k++;} });
-    if(n>=its.length) its.forEach(it=>checked[it.id]=true);
-  });
-  return {checked,kpi:{...sc.kpi},week:sc.week};
+  const sc=S(),checked={};
+  PHASES.forEach(p=>{const its=phaseItems(p),n=Math.round((sc.seed[p.id]||0)*its.length);
+    let k=0;its.forEach(it=>{if(!it.f.gate&&k<n){checked[it.id]=true;k++;}});
+    if(n>=its.length)its.forEach(it=>checked[it.id]=true);});
+  // milestones already reached are reflected in the checklist
+  PHASES.forEach(p=>phaseItems(p).forEach(it=>{if(it.f.ms&&sc.actual[it.f.ms]!=null)checked[it.id]=true;}));
+  (sc.uncheck||[]).forEach(id=>delete checked[id]);
+  const cur={};[...C().funnel,...C().extra].forEach(k=>cur[k.id]=sc.cur[k.id]);
+  return {checked,cur,actual:{...sc.actual},day:sc.day,fee:{...C().fee}};
 }
-function cur(){ if(!state[key()]) state[key()]=seedState(); return state[key()]; }
+function st(){if(!state[key()])state[key()]=seedState();return state[key()];}
 
-/* ---------- Calculations ---------- */
-function phaseStats(p){const its=phaseItems(p);const d=its.filter(i=>cur().checked[i.id]).length;return {its,done:d,total:its.length,pct:its.length?d/its.length:0};}
-function expectedAt(p,w){const s=S().sched[p.id];if(!s)return 0;return Math.max(0,Math.min(1,(w-s[0])/s[1]));}
-function overall(){let d=0,t=0,e=0;const w=cur().week;PHASES.forEach(p=>{const st=phaseStats(p);d+=st.done;t+=st.total;e+=expectedAt(p,w)*st.total;});return {done:d,total:t,pct:d/t,exp:e/t};}
-function orderedPhases(){return PHASES.slice().sort((a,b)=>S().sched[a.id][0]-S().sched[b.id][0]);}
-const fmtW=w=>Number.isInteger(w)?w:w.toFixed(1);
+/* ===== Calculations ===== */
+function phaseStats(p){const its=phaseItems(p),d=its.filter(i=>st().checked[i.id]).length;return {its,done:d,total:its.length,pct:its.length?d/its.length:0};}
+function expectedAt(p,d){const s=S().sched[p.id];return Math.max(0,Math.min(1,(d-s[0])/s[1]));}
+function overall(){let d=0,t=0,e=0;const day=st().day;PHASES.forEach(p=>{const s=phaseStats(p);d+=s.done;t+=s.total;e+=expectedAt(p,day)*s.total;});return {done:d,total:t,pct:d/t,exp:e/t};}
+const B=k=>(S().base&&S().base[k.id]!=null)?S().base[k.id]:k.base;
+const target=k=>{const t=B(k)*k.mult[preset];return k.unit==="%"?Math.min(t,95):t;};
+function msStatus(m){const plan=S().ms[m],act=st().actual[m],day=st().day;
+  if(act!=null&&act!=="")return act<=plan?{cls:"good",lbl:"Reached day "+act}:{cls:"warn",lbl:`Reached day ${act} (+${act-plan})`};
+  if(day>plan)return {cls:"bad",lbl:`Overdue ${day-plan} days`};
+  if(plan-day<=7)return {cls:"warn",lbl:`Due in ${plan-day} days`};
+  return {cls:"idle",lbl:`Planned day ${plan}`};}
+function nextMs(){for(const m of Object.keys(MS_LABEL)){const a=st().actual[m];if(a==null||a==="")return m;}return null;}
+function measurable(){const all=PHASES.flatMap(p=>phaseItems(p)),base=all.find(i=>i.mod==="Baseline"),dash=all.find(i=>i.mod==="Homerun Dashboard");
+  return {base:!!st().checked[base.id],dash:!!st().checked[dash.id]};}
+function roi(){const f=st().fee,hrB=C().funnel.find(x=>x.id==="hr"),cur=+st().cur.hr||0;
+  const extra=cur-B(hrB),gain=extra*f.margin-f.month,extraT=target(hrB)-B(hrB),gainT=extraT*f.margin-f.month;
+  return {extra,gain,pay:gain>0?f.impl/gain:null,extraT,gainT,payT:gainT>0?f.impl/gainT:null};}
+const fmt=(v,d=0)=>(+v).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0});
+const eur=v=>(v<0?"−€":"€")+fmt(Math.abs(Math.round(v)));
+function fmtU(v,u){const s=Math.abs(v)>=100?fmt(Math.round(v)):fmt(v,1);return u==="%"?s+"%":u?s+" "+u:s;}
 
-/* ---------- Render ---------- */
+/* ===== Render ===== */
 const $=s=>document.querySelector(s);
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ordered=()=>PHASES.slice().sort((a,b)=>S().sched[a.id][0]-S().sched[b.id][0]);
 
 function renderControls(){
   $("#custSeg").innerHTML=Object.entries(CUSTOMERS).map(([k,c])=>`<button data-cust="${k}" aria-pressed="${k===cust}">${esc(c.label)}: ${esc(c.name)}</button>`).join("");
   $("#scenChips").innerHTML=Object.entries(C().scenarios).map(([k,s])=>`<button class="chip-btn" data-scen="${k}" aria-pressed="${k===scen}">${esc(s.name)}</button>`).join("");
   $("#subtitle").textContent=`${C().name}: ${S().summary}`;
+  document.querySelectorAll("#presetSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.preset===preset));
 }
+function renderDay(){const r=$("#dayRange");r.max=S().days;r.value=st().day;
+  $("#dayLabel").textContent="Day "+st().day;
+  const w=ordered().filter(p=>{const[s,d]=S().sched[p.id];return st().day>=s&&st().day<s+d;}).map(p=>p.code).join(" + ");
+  $("#dayContext").textContent=`of ${S().days} · active: ${w||"none"}`;}
 function renderStrip(){
-  const o=overall(), w=cur().week, sc=S();
+  const m=nextMs();
+  if(m){const s=msStatus(m);$("#tMs").textContent=MS_LABEL[m];$("#tMsPill").innerHTML=`<span class="pill ${s.cls}">${s.lbl}</span>`;
+    const prev=Object.keys(MS_LABEL).filter(x=>st().actual[x]!=null&&st().actual[x]!=="").length;
+    $("#tMsSub").textContent=`${prev} of 4 value milestones reached`;}
+  else{$("#tMs").textContent="All milestones reached";$("#tMsPill").innerHTML=`<span class="pill good">Complete</span>`;$("#tMsSub").textContent="Day-90 review done";}
+  const hr=C().funnel.find(x=>x.id==="hr"),cur=+st().cur.hr||0,dp=Math.round((cur/B(hr)-1)*100);
+  $("#tHr").innerHTML=`${fmt(cur)} <span class="small ${dp>0?"delta up":dp<0?"delta down":"muted"}">${dp>0?"+":""}${dp}%</span>`;
+  $("#tHrSub").textContent=`baseline ${fmt(B(hr))} · target ${fmt(Math.round(target(hr)))}`;
+  const o=overall();
   $("#tOverall").textContent=Math.round(o.pct*100)+"%";
   $("#tOverallBar").style.width=(o.pct*100)+"%";
   $("#tExpectedMark").style.left=`calc(${o.exp*100}% - 1px)`;
-  $("#tOverallSub").textContent=`${o.done} of ${o.total} items · plan expects ${Math.round(o.exp*100)}% by week ${fmtW(w)}`;
   const v=Math.round((o.pct-o.exp)*100);
-  const cls=v>=-5?"good":v>=-15?"warn":"bad", lbl=v>=-5?"On track":v>=-15?"At risk":"Off track";
-  $("#tHealth").innerHTML=`<span class="pill ${cls}">${lbl}</span>`;
-  $("#tVariance").textContent=(v>0?"+":"")+v+" pts";
-  $("#tHealthSub").textContent=v>=0?"Ahead of or on the planned curve":"Behind the planned curve for this week";
-  const r=$("#weekRange"); r.max=sc.weeks; r.value=w;
-  $("#tWeek").textContent=`Week ${fmtW(w)}`;
-  const golive=sc.sched.P6[0]+sc.sched.P6[1];
-  $("#tWeekSub").textContent=`of ${sc.weeks} · go-live planned week ${fmtW(golive)}`;
-  const g=nextGate();
-  if(g){$("#tGate").textContent=g.text;$("#tGateSub").textContent=`${g.phase.name} · due week ${fmtW(S().sched[g.phase.id][0]+S().sched[g.phase.id][1])}`+(g.open?` · ${g.open} items open in phase`:"");}
-  else{$("#tGate").textContent="All gates passed";$("#tGateSub").textContent="Implementation complete";}
+  $("#tOverallSub").innerHTML=`plan expects ${Math.round(o.exp*100)}% · <span class="${v>=-5?"delta up":"delta down"}">${v>0?"+":""}${v} pts</span>`;
+  const r=roi();
+  if(r.pay!=null){$("#tRoi").textContent=r.pay<1?"< 1 month":fmt(r.pay,1)+" months";$("#tRoiSub").textContent=`net ${eur(r.gain)}/month at current Homeruns`;}
+  else{$("#tRoi").textContent="Not yet";$("#tRoiSub").textContent=`At target: ${r.payT!=null?fmt(r.payT,1)+" months":"no payback"}. Extra Homeruns don't cover the fee yet.`;}
+  const ms=measurable(),a=$("#measureAlert"),goStart=S().sched.W1[0];
+  if((!ms.base||!ms.dash)&&st().day>=goStart){a.hidden=false;
+    a.innerHTML=`<strong>Not measurable yet.</strong> ${!ms.base?"The Homerun baseline is not captured":""}${!ms.base&&!ms.dash?" and ":""}${!ms.dash?"tracking / Homerun Dashboard is not live":""}. Without both, the 30/60/90-day reviews cannot prove the result. Finish these before more leads flow through.`;}
+  else a.hidden=true;
 }
-function nextGate(){for(const p of orderedPhases()){const st=phaseStats(p);const g=st.its.find(i=>i.gate&&!cur().checked[i.id]);if(g)return {...g,phase:p,open:st.its.filter(i=>!i.gate&&!cur().checked[i.id]).length};}return null;}
 function renderGantt(){
-  const sc=S(), W=sc.weeks, w=cur().week;
-  let ticks="";for(let i=0;i<=W;i+=W>16?4:2)ticks+=`<span style="left:${i/W*100}%">w${i}</span>`;
-  let html=`<div class="g-row"><span></span><div class="g-axis">${ticks}</div><span></span></div>`;
-  orderedPhases().forEach(p=>{
-    const [s,d]=sc.sched[p.id], st=phaseStats(p), late=st.pct+0.001<expectedAt(p,w)-0.15;
-    html+=`<div class="g-row"><span class="g-name" title="${esc(p.name)}">${esc(p.name)}</span>
-      <div class="g-track" style="--wk:${100/W}%"><div class="g-bar ${late?"late":""}" style="left:${s/W*100}%;width:${d/W*100}%;${late?"background:var(--warn-soft)":""}"><i style="width:${st.pct*100}%"></i></div>
-      <div class="g-today" style="left:${Math.min(w/W,1)*100}%"></div></div>
-      <span class="g-pct num">${Math.round(st.pct*100)}%</span></div>`;
-  });
-  $("#gantt").innerHTML=html;
+  const sc=S(),W=sc.days,day=st().day;let ticks="";const step=W>100?30:15;
+  for(let i=0;i<=W;i+=step)ticks+=`<span style="left:${i/W*100}%">d${i}</span>`;
+  let h=`<div class="g-row"><span></span><div class="g-axis">${ticks}</div><span></span></div>`;
+  ordered().forEach(p=>{const[s,d]=sc.sched[p.id],ps=phaseStats(p),late=ps.pct+.001<expectedAt(p,day)-.15;
+    const gate=ps.its.find(i=>i.f.ms),msAt=gate?sc.ms[gate.f.ms]:null,msDone=gate&&st().actual[gate.f.ms]!=null&&st().actual[gate.f.ms]!=="";
+    h+=`<div class="g-row"><span class="g-name" title="${esc(p.name)}"><b>${p.code}</b>${esc(p.name)}</span>
+    <div class="g-track"><div class="g-bar ${late?"late":""}" style="left:${s/W*100}%;width:${d/W*100}%"><i style="width:${ps.pct*100}%"></i></div>
+    ${msAt!=null?`<span class="g-ms ${msDone?"done":""}" style="left:${Math.min(msAt/W,1)*100}%" title="${esc(MS_LABEL[gate.f.ms])} · day ${msAt}"></span>`:""}
+    <div class="g-today" style="left:${Math.min(day/W,1)*100}%"></div></div><span class="g-pct num">${Math.round(ps.pct*100)}%</span></div>`;});
+  $("#gantt").innerHTML=h;
 }
-function renderMilestones(){
-  const ng=nextGate();
-  $("#milestones").innerHTML=orderedPhases().map(p=>{
-    const st=phaseStats(p), g=st.its.find(i=>i.gate), done=g&&cur().checked[g.id], isNext=ng&&ng.id===g.id;
-    const due=S().sched[p.id][0]+S().sched[p.id][1];
-    return `<li><span class="dot ${done?"done":isNext?"next":""}"></span><div><strong>${esc(g.text)}</strong><div class="muted" style="font-size:.8rem">${esc(p.name)} · week ${fmtW(due)} · ${done?"Passed":isNext?"Next gate":"Upcoming"}</div></div></li>`;
-  }).join("");
-  $("#risks").innerHTML=S().risks.map(r=>`<li class="${r[1]==="h"?"high":""}"><strong style="font-size:.78rem;color:${r[1]==="h"?"var(--bad)":"var(--warn)"}">${r[1]==="h"?"HIGH":"MEDIUM"}</strong><div>${esc(r[0])}</div></li>`).join("");
+function renderTtv(){
+  let h=`<div class="ttv-row head"><span>Milestone</span><span class="num" style="text-align:right">Plan</span><span style="text-align:right">Actual day</span><span>Status</span></div>`;
+  Object.keys(MS_LABEL).forEach(m=>{const s=msStatus(m),a=st().actual[m];
+    h+=`<div class="ttv-row"><span><strong>${MS_LABEL[m]}</strong></span><span class="num" style="text-align:right">day ${S().ms[m]}</span>
+    <input type="number" min="0" id="act-${cust}-${scen}-${m}" data-act="${m}" value="${a??""}" placeholder="–" aria-label="Actual day for ${MS_LABEL[m]}">
+    <span class="pill ${s.cls}">${s.lbl}</span></div>`;});
+  $("#ttv").innerHTML=h;
+  $("#risks").innerHTML=S().risks.map(r=>`<li class="${r[1]==="h"?"high":""}"><strong style="font-size:.74rem;letter-spacing:.05em;color:${r[1]==="h"?"var(--bad)":"var(--warn)"}">${r[1]==="h"?"HIGH":"MEDIUM"}</strong><div>${esc(r[0])}</div></li>`).join("");
 }
 function renderChecklist(){
-  $("#phases").innerHTML=orderedPhases().map((p)=>{
-    const st=phaseStats(p), [s,d]=S().sched[p.id], idx=PHASES.indexOf(p);
-    const rows=st.its.filter(i=>(ownerFilter==="all"||i.own===ownerFilter)&&!(hideDone&&cur().checked[i.id])).map(i=>{
-      const on=!!cur().checked[i.id];
-      return `<label class="item ${on?"done":""}"><input type="checkbox" data-item="${i.id}" ${on?"checked":""}><span class="txt">${esc(i.text)}</span><span class="tags">${i.gate?'<span class="tag gate">Gate</span>':""}<span class="tag">${esc(i.mod)}</span><span class="tag own-${i.own}">${OWN[i.own]}</span></span></label>`;
-    }).join("")||`<div class="item"><span></span><span class="muted">No items match the filter.</span></div>`;
-    const open=st.pct<1 && expectedAt(p,cur().week)>0;
-    return `<details class="phase" ${open?"open":""}><summary><div><div class="ph-title"><span class="ph-idx">P${idx}</span><h3>${esc(p.name)}</h3></div><div class="ph-meta num">Weeks ${fmtW(s)}–${fmtW(s+d)} · ${st.done}/${st.total} done</div></div>
-      <div class="ph-prog"><span class="num">${Math.round(st.pct*100)}%</span><div class="bar"><i style="width:${st.pct*100}%"></i><b style="left:calc(${expectedAt(p,cur().week)*100}% - 1px)"></b></div></div></summary>
-      <p class="ph-goal">${esc(p.goal)}</p><div class="items">${rows}</div></details>`;
-  }).join("");
+  $("#phases").innerHTML=ordered().map(p=>{const ps=phaseStats(p),[s,d]=S().sched[p.id];
+    const rows=ps.its.filter(i=>(ownerFilter==="all"||i.own===ownerFilter)&&!(hideDone&&st().checked[i.id])&&(!hxOnly||i.f.hx)).map(i=>{const on=!!st().checked[i.id];
+      return `<label class="item ${on?"done":""}"><input type="checkbox" data-item="${i.id}" ${on?"checked":""}><span class="txt">${esc(i.text)}</span>
+      <span class="tags">${i.f.ms?'<span class="tag ms">Value milestone</span>':""}${i.f.gate&&!i.f.ms?'<span class="tag gate">Gate</span>':""}${i.f.measure?'<span class="tag ms">Measurement</span>':""}${i.f.hx?'<span class="tag hx">Homeowner experience</span>':""}<span class="tag">${esc(i.mod)}</span><span class="tag own-${i.own}">${OWN[i.own]}</span></span>
+      ${i.note?`<span class="note">${esc(i.note)}</span>`:""}</label>`;}).join("")||`<div class="item"><span></span><span class="muted">No items match the filter.</span></div>`;
+    const open=ps.pct<1&&expectedAt(p,st().day)>0;
+    return `<details class="phase" ${open?"open":""}><summary><div><div class="ph-title"><span class="ph-idx">${p.code}</span><h3>${esc(p.name)}</h3></div><div class="ph-meta num">Day ${s}–${s+d} · ${ps.done}/${ps.total} done</div></div>
+    <div class="ph-prog"><span class="num">${Math.round(ps.pct*100)}%</span><div class="bar"><i style="width:${ps.pct*100}%"></i><b style="left:calc(${expectedAt(p,st().day)*100}% - 1px)"></b></div></div></summary>
+    <p class="ph-goal">${esc(p.goal)}</p><div class="items">${rows}</div></details>`;}).join("");
 }
-function kpiProgress(k,v){const span=k.target-k.base;if(span===0)return 1;return Math.max(0,Math.min(1,(v-k.base)/span));}
-function fmtNum(v,u){const s=Math.abs(v)>=100?Math.round(v).toLocaleString("en-US"):(+v).toLocaleString("en-US",{maximumFractionDigits:1});return u==="%"?s+"%":u?s+" "+u:s;}
-function renderKpis(){
-  $("#kpiBody").innerHTML=C().kpis.map(k=>{
-    const v=cur().kpi[k.id]??k.base, pr=kpiProgress(k,v);
-    const cls=pr>=.66?"good":pr>=.25?"warn":"bad";
-    return `<tr><td><strong>${esc(k.name)}</strong></td><td class="num">${fmtNum(k.base,k.unit)}</td><td class="num">${fmtNum(k.target,k.unit)}</td>
-      <td class="num"><input type="number" step="any" id="kpi-${cust}-${k.id}" data-kpi="${k.id}" value="${v}" aria-label="Current ${esc(k.name)}"></td>
-      <td class="kbar"><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${pr*100}%;background:var(--${cls})"></i></div><span class="num" style="font-size:.78rem;width:36px;text-align:right">${Math.round(pr*100)}%</span></div></td>
-      <td><span class="tag">${esc(k.lever)}</span></td></tr>`;
-  }).join("");
-  $("#valueMoments").innerHTML=Object.entries(VALUE).map(([pid,txt])=>{
-    const p=PHASES.find(x=>x.id===pid), st=phaseStats(p), on=st.pct>=1, end=S().sched[pid][0]+S().sched[pid][1];
-    return `<li><span class="lock ${on?"on":"off"}">${on?"Unlocked":"Week "+fmtW(end)}</span><div><strong>${esc(p.name)}</strong><div>${esc(txt)}</div></div></li>`;
-  }).join("");
+function renderValue(){
+  const F=C().funnel,max=Math.max(...F.slice(1).map(k=>Math.max(B(k),target(k),+st().cur[k.id]||0)));
+  const vis=F[0];
+  $("#funnel").innerHTML=`<div class="f-row"><span class="f-label">${esc(vis.name)}</span><span class="muted small num">${fmt(B(vis))} baseline · ${fmt(+st().cur.vis||0)} now · visitors set the funnel's top and are not a Pico target</span><span></span></div>`+
+    F.slice(1).map((k,i)=>{const c=+st().cur[k.id]||0,t=target(k),prev=F[i];const rate=c&&(+st().cur[prev.id])?c/(+st().cur[prev.id])*100:0;
+    return `<div class="f-row"><span class="f-label">${esc(k.name)}${k.sub?`<span>${esc(k.sub)}</span>`:""}</span>
+      <div class="f-bars"><div class="f-bar base" style="width:${B(k)/max*100}%"></div><div class="f-bar cur" style="width:${c/max*100}%"></div><div class="f-bar tgt" style="width:${t/max*100}%"></div></div>
+      <span class="f-val num"><strong>${fmt(c)}</strong> / ${fmt(Math.round(t))}<br><span class="muted">${fmt(rate,1)}% of ${esc(prev.name.toLowerCase())}</span></span></div>`;}).join("")+
+    `<div class="legend"><span><i class="sw" style="background:var(--ghost)"></i>Baseline</span><span><i class="sw" style="background:var(--accent)"></i>Current month</span><span><i class="sw" style="border:1.5px dashed var(--sun)"></i>Target</span></div>`;
+  const rows=[...F,...C().extra];
+  $("#kpiBody").innerHTML=rows.map(k=>{const c=+st().cur[k.id],t=target(k),ch=B(k)?Math.round((c/B(k)-1)*100):0,good=k.lowerBetter?ch<0:ch>0;
+    return `<tr><td><strong>${esc(k.name)}</strong></td><td class="num">${fmtU(B(k),k.unit)}</td><td class="num">${k.id==="vis"?"–":fmtU(t,k.unit)}</td>
+    <td class="num"><input type="number" step="any" min="0" id="cur-${cust}-${scen}-${k.id}" data-cur="${k.id}" value="${st().cur[k.id]}" aria-label="Current ${esc(k.name)}"></td>
+    <td class="num ${ch===0?"muted":good?"delta up":"delta down"}">${ch>0?"+":""}${ch}%</td><td><span class="tag">${esc(k.lever)}</span></td></tr>`;}).join("");
+  $("#valueMoments").innerHTML=Object.entries(VALUE).map(([pid,txt])=>{const p=PHASES.find(x=>x.id===pid),on=phaseStats(p).pct>=1,end=S().sched[pid][0]+S().sched[pid][1];
+    return `<li><span class="lock ${on?"on":"off"}">${on?"Unlocked":"Day "+end}</span><div><strong>${p.code} · ${esc(p.name)}</strong><div class="small">${esc(txt)}</div></div></li>`;}).join("");
+  const f=st().fee;
+  $("#roiIn").innerHTML=[["impl","Implementation fee (€)"],["month","Monthly fee (€)"],["margin",C().fee.marginLabel]].map(([k,l])=>`<label for="fee-${cust}-${k}">${l}<input type="number" min="0" step="50" id="fee-${cust}-${k}" data-fee="${k}" value="${f[k]}"></label>`).join("");
+  const r=roi();
+  $("#roiOut").innerHTML=`<div class="stat"><b class="num">${r.extra>0?"+":""}${fmt(r.extra)}</b><span>extra Homeruns/month now</span></div>
+    <div class="stat"><b class="num">${eur(r.gain)}</b><span>net gain per month now, after the fee</span></div>
+    <div class="stat"><b class="num">${r.pay!=null?fmt(r.pay,1)+" mo":"–"}</b><span>payback of the implementation fee now</span></div>
+    <div class="stat"><b class="num">${eur(r.gainT)}</b><span>net gain per month at target (${preset==="claims"?"claims":"half of claims"})</span></div>`;
 }
 function renderStory(){
-  const c=C(), s=S();
+  const c=C(),s=S();
   $("#storyCustomer").innerHTML=`<span class="eyebrow">${esc(c.kind)}</span><h2>${esc(c.name)}</h2>
     <div class="facts">${c.facts.map(f=>`<div class="fact"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join("")}</div>
     <p class="story-lede">${esc(c.lede)}</p>${c.story.map(p=>`<p style="max-width:75ch">${esc(p)}</p>`).join("")}`;
-  const sc=s.sched, golive=sc.P6[0]+sc.P6[1];
   $("#storyScenario").innerHTML=`<span class="eyebrow">Selected scenario</span><h2>${esc(s.name)}</h2>${s.narrative.map(p=>`<p>${esc(p)}</p>`).join("")}
-    <h3 style="margin-top:6px">Sequence</h3><ol class="steps">${orderedPhases().map(p=>`<li><strong>${esc(p.name)}</strong> <span class="muted num">wk ${fmtW(sc[p.id][0])}–${fmtW(sc[p.id][0]+sc[p.id][1])}</span></li>`).join("")}</ol>
-    <p class="muted">Go-live planned at week ${fmtW(golive)} of ${s.weeks}.</p>`;
-  $("#storyCompare").innerHTML=`<span class="eyebrow">Compare scenarios</span><h2>Trade-offs at a glance</h2><div class="tbl-wrap"><table><thead><tr><th>Scenario</th><th class="num">Go-live</th><th class="num">Total</th><th>Health now</th></tr></thead><tbody>`+
-    Object.entries(c.scenarios).map(([k,x])=>{const saved=scen;scen=k;const o=overall();scen=saved;const v=Math.round((o.pct-o.exp)*100);const cls=v>=-5?"good":v>=-15?"warn":"bad";
-      return `<tr><td>${k===scen?"<strong>":""}${esc(x.name)}${k===scen?"</strong>":""}</td><td class="num">wk ${fmtW(x.sched.P6[0]+x.sched.P6[1])}</td><td class="num">${x.weeks} wks</td><td><span class="pill ${cls}">${v>0?"+":""}${v} pts</span></td></tr>`;}).join("")+
-    `</tbody></table></div><p class="muted" style="font-size:.82rem">Health compares checked items with where the plan expects to be in each scenario's report week.</p>`;
+    <h3 style="margin-top:6px">Value milestones</h3><ol class="steps">${Object.keys(MS_LABEL).map(m=>`<li><strong>${MS_LABEL[m]}</strong> <span class="muted num">planned day ${s.ms[m]}</span></li>`).join("")}</ol>`;
+  const saved=scen,rows=Object.entries(c.scenarios).map(([k,x])=>{scen=k;const o=overall(),v=Math.round((o.pct-o.exp)*100),hr=+st().cur.hr;scen=saved;
+    return `<tr><td>${k===scen?"<strong>":""}${esc(x.name)}${k===scen?"</strong>":""}</td><td class="num">day ${x.ms.lead}</td><td class="num">day ${x.ms.homerun}</td><td><span class="pill ${v>=-5?"good":v>=-15?"warn":"bad"}">${v>0?"+":""}${v} pts</span></td><td class="num">${fmt(hr)}</td></tr>`;}).join("");
+  $("#storyCompare").innerHTML=`<span class="eyebrow">Compare scenarios</span><h2>Trade-offs at a glance</h2><div class="tbl-wrap"><table><thead><tr><th>Scenario</th><th class="num">1st lead</th><th class="num">1st Homerun</th><th>Plan health</th><th class="num">Homeruns/mo</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted small">Plan health compares checked items with where each scenario's plan expects to be on its own report day.</p>`;
 }
-function renderTabs(){
-  document.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
-  document.querySelectorAll("[data-panel]").forEach(p=>p.hidden=p.dataset.panel!==tab);
-}
-function render(){renderControls();renderStrip();renderGantt();renderMilestones();renderChecklist();renderKpis();renderStory();renderTabs();save();}
+function renderTabs(){document.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));document.querySelectorAll("[data-panel]").forEach(p=>p.hidden=p.dataset.panel!==tab);}
+function render(){renderControls();renderDay();renderStrip();renderGantt();renderTtv();renderChecklist();renderValue();renderStory();renderTabs();save();}
 
-/* ---------- Events ---------- */
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
+/* ===== Events ===== */
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.cust){cust=b.dataset.cust;scen=Object.keys(C().scenarios)[0];render();}
   else if(b.dataset.scen){scen=b.dataset.scen;render();}
   else if(b.dataset.tab){tab=b.dataset.tab;renderTabs();save();}
+  else if(b.dataset.preset){preset=b.dataset.preset;render();}
   else if(b.dataset.own){ownerFilter=b.dataset.own;document.querySelectorAll("#ownerSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderChecklist();}
-  else if(b.id==="resetBtn"){
-    if(b.classList.contains("confirm")){delete state[key()];b.classList.remove("confirm");b.textContent="Reset scenario";render();flash("Scenario reset to its example starting point.");}
-    else{b.classList.add("confirm");b.textContent="Click again to reset";setTimeout(()=>{b.classList.remove("confirm");b.textContent="Reset scenario";},3000);}
-  }
-  else if(b.id==="copyBtn"){const t=report();const box=$("#copyBox");
-    const fallback=()=>{box.hidden=false;box.value=t;box.select();flash("Select-all is done; press Ctrl/Cmd+C to copy.");};
-    try{navigator.clipboard.writeText(t).then(()=>{box.hidden=true;flash("Status report copied.");},fallback);}catch(err){fallback();}}
+  else if(b.id==="resetBtn"){if(b.classList.contains("confirm")){delete state[key()];b.classList.remove("confirm");b.textContent="Reset scenario";render();flash("Scenario reset to its example starting point.");}
+    else{b.classList.add("confirm");b.textContent="Click again to reset";setTimeout(()=>{b.classList.remove("confirm");b.textContent="Reset scenario";},3000);}}
+  else if(b.id==="copyBtn"){const t=report(),box=$("#copyBox");const fb=()=>{box.hidden=false;box.value=t;box.select();flash("Text selected; press Ctrl/Cmd+C to copy.");};
+    try{navigator.clipboard.writeText(t).then(()=>{box.hidden=true;flash("Status report copied.");},fb);}catch(err){fb();}}
 });
-document.addEventListener("change",e=>{
-  const t=e.target;
-  if(t.dataset.item){cur().checked[t.dataset.item]=t.checked;render();}
-  else if(t.dataset.kpi){const v=parseFloat(t.value);if(!isNaN(v)){cur().kpi[t.dataset.kpi]=v;renderKpis();save();}}
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.item){st().checked[t.dataset.item]=t.checked;render();}
+  else if(t.dataset.cur){const v=parseFloat(t.value);if(!isNaN(v)){st().cur[t.dataset.cur]=v;render();}}
+  else if(t.dataset.fee){const v=parseFloat(t.value);if(!isNaN(v)){st().fee[t.dataset.fee]=v;render();}}
+  else if(t.dataset.act){const v=t.value===""?null:parseInt(t.value,10);if(v===null)delete st().actual[t.dataset.act];else if(!isNaN(v))st().actual[t.dataset.act]=v;
+    const it=PHASES.flatMap(p=>phaseItems(p)).find(i=>i.f.ms===t.dataset.act);if(it)st().checked[it.id]=v!==null;render();}
   else if(t.id==="hideDone"){hideDone=t.checked;renderChecklist();}
+  else if(t.id==="hxOnly"){hxOnly=t.checked;renderChecklist();}
 });
-$("#weekRange").addEventListener("input",e=>{cur().week=parseFloat(e.target.value);renderStrip();renderGantt();renderChecklist();renderStory();save();});
+$("#dayRange").addEventListener("input",e=>{st().day=parseInt(e.target.value,10);renderDay();renderStrip();renderGantt();renderTtv();renderChecklist();renderStory();save();});
 let ft;function flash(m){$("#toast").textContent=m;clearTimeout(ft);ft=setTimeout(()=>$("#toast").textContent="",4000);}
-function report(){
-  const o=overall(),v=Math.round((o.pct-o.exp)*100),g=nextGate();
-  let t=`Pico implementation status: ${C().name} (${S().name})\nWeek ${fmtW(cur().week)} of ${S().weeks} · ${Math.round(o.pct*100)}% complete · plan ${Math.round(o.exp*100)}% · variance ${v} pts\n`;
-  if(g)t+=`Next gate: ${g.text} (${g.phase.name})\n`;
-  t+="\nPhases:\n"+orderedPhases().map(p=>{const s=phaseStats(p);return `- ${p.name}: ${s.done}/${s.total}`}).join("\n");
-  t+="\n\nKPIs (baseline → current → target):\n"+C().kpis.map(k=>`- ${k.name}: ${fmtNum(k.base,k.unit)} → ${fmtNum(cur().kpi[k.id]??k.base,k.unit)} → ${fmtNum(k.target,k.unit)}`).join("\n");
-  return t;
-}
-load(); if(!CUSTOMERS[cust]||!C().scenarios[scen]){cust="small";scen="s1";}
+function report(){const o=overall(),r=roi(),hr=C().funnel.find(x=>x.id==="hr");
+  let t=`Pico implementation status: ${C().name} (${S().name})\nDay ${st().day} of ${S().days} · checklist ${Math.round(o.pct*100)}% (plan ${Math.round(o.exp*100)}%)\n\nValue milestones:\n`;
+  t+=Object.keys(MS_LABEL).map(m=>`- ${MS_LABEL[m]}: planned day ${S().ms[m]} · ${msStatus(m).lbl}`).join("\n");
+  t+=`\n\nHomeruns/month: ${fmt(+st().cur.hr)} (baseline ${fmt(B(hr))}, target ${fmt(Math.round(target(hr)))})\n`;
+  t+=[...C().funnel,...C().extra].map(k=>`- ${k.name}: ${fmtU(B(k),k.unit)} → ${fmtU(+st().cur[k.id],k.unit)} (target ${fmtU(target(k),k.unit)})`).join("\n");
+  t+=`\n\nNet gain/month after fee: ${eur(r.gain)} · payback: ${r.pay!=null?fmt(r.pay,1)+" months":"not yet"}`;
+  const ms=measurable();if(!ms.base||!ms.dash)t+="\n\nWARNING: baseline or Homerun tracking not in place yet.";
+  return t;}
+load();if(!CUSTOMERS[cust]||!C().scenarios[scen]){cust="small";scen="s1";}
 render();
 </script>
