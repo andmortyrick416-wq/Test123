@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Padelshizzle Brand Guide</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --cream:#F2EBDD; --paper:#F8F4EA; --navy:#1C2640; --green:#2E4636;
+  --bordeaux:#6E2232; --tan:#B4946A; --ball:#D3C15B; --ink:#1B1B18; --muted:#6F6A5E;
+  --line:rgba(28,38,64,.18);
+}
+@page{size:297mm 210mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;font-family:'Libre Caslon Text',Georgia,serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:297mm;height:210mm;overflow:hidden;position:relative;background:var(--paper);page-break-after:always;break-after:page;padding:16mm 18mm}
+.page:last-child{page-break-after:auto}
+.cream{background:var(--cream)} .navy{background:var(--navy);color:var(--cream)} .green{background:var(--green);color:var(--cream)}
+.label{font-family:Inter,sans-serif;font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.folio{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-family:Inter,sans-serif;font-size:6.5pt;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+h1,h2,.display{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;letter-spacing:-.005em}
+h2{font-size:34pt;line-height:1.02;margin:3mm 0 5mm}
+h3{font-family:Inter,sans-serif;font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:2mm}
+p{font-size:9.6pt;line-height:1.55}
+p+p{margin-top:2.6mm}
+em{font-style:italic}
+.rule{height:1px;background:currentColor;opacity:.25;margin:4mm 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}
+.small{font-size:8.2pt;line-height:1.5}
+.note{font-family:Inter,sans-serif;font-size:7.4pt;line-height:1.5;color:var(--muted)}
+.navy .note,.green .note{color:rgba(242,235,221,.7)}
+.varsity{font-family:Graduate,serif;letter-spacing:.06em}
+.chip{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:1mm 3mm;font-family:Inter,sans-serif;font-size:6.8pt;letter-spacing:.15em;text-transform:uppercase}
+svg{display:block}
+.secno{font-family:'Libre Caslon Text';font-style:italic;font-size:10pt;opacity:.7}
+</style>
+</head>
+<body>
+
+<!-- ============ SHARED SYMBOLS ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="racket" viewBox="0 0 60 150">
+      <path d="M30 4 C50 4 56 22 56 44 C56 66 46 82 36 88 L34 104 H26 L24 88 C14 82 4 66 4 44 C4 22 10 4 30 4 Z" fill="var(--rf,none)" stroke="currentColor" stroke-width="3"/>
+      <g fill="currentColor" opacity=".9">
+        <circle cx="22" cy="26" r="2.2"/><circle cx="30" cy="22" r="2.2"/><circle cx="38" cy="26" r="2.2"/>
+        <circle cx="18" cy="38" r="2.2"/><circle cx="26" cy="35" r="2.2"/><circle cx="34" cy="35" r="2.2"/><circle cx="42" cy="38" r="2.2"/>
+        <circle cx="18" cy="50" r="2.2"/><circle cx="26" cy="47" r="2.2"/><circle cx="34" cy="47" r="2.2"/><circle cx="42" cy="50" r="2.2"/>
+        <circle cx="22" cy="61" r="2.2"/><circle cx="30" cy="59" r="2.2"/><circle cx="38" cy="61" r="2.2"/>
+      </g>
+      <rect x="25" y="103" width="10" height="42" rx="3" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="crest" viewBox="0 0 220 270">
+      <path d="M30 22 H190 V128 C190 188 140 222 110 238 C80 222 30 188 30 128 Z" fill="var(--cf,none)" stroke="currentColor" stroke-width="3.5"/>
+      <path d="M38 30 H182 V128 C182 182 136 213 110 228 C84 213 38 182 38 128 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <line x1="38" y1="66" x2="182" y2="66" stroke="currentColor" stroke-width="1.2"/>
+      <text x="110" y="55" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.6" letter-spacing="1.6" fill="currentColor">EST. TUSSEN 2 BIERTJES</text>
+      <text x="58" y="118" text-anchor="middle" font-family="Libre Caslon Display" font-size="40" fill="currentColor">P</text>
+      <text x="162" y="118" text-anchor="middle" font-family="Libre Caslon Display" font-size="40" fill="currentColor">S</text>
+      <g transform="translate(110 142) rotate(-28) translate(-18 -60)"><use href="#racket" width="36" height="90"/></g>
+      <g transform="translate(110 142) rotate(28) translate(-18 -60)"><use href="#racket" width="36" height="90"/></g>
+      <circle cx="110" cy="192" r="9" fill="var(--bf,currentColor)" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M102 188 C107 192 113 192 118 188 M102 196 C107 192 113 192 118 196" fill="none" stroke="var(--cf2,var(--paper))" stroke-width="1.2"/>
+      <path d="M8 236 L36 226 L36 254 L8 262 L18 246 Z" fill="var(--banner,currentColor)"/>
+      <path d="M212 236 L184 226 L184 254 L212 262 L202 246 Z" fill="var(--banner,currentColor)"/>
+      <path d="M30 222 Q110 246 190 222 L190 252 Q110 276 30 252 Z" fill="var(--banner,currentColor)"/>
+      <path id="bannerPath" d="M36 240 Q110 262 184 240" fill="none"/>
+      <text font-family="Inter" font-weight="600" font-size="11.5" letter-spacing="3.2" fill="var(--bannertext,var(--paper))"><textPath href="#bannerPath" startOffset="50%" text-anchor="middle">NON SUMUS SERII</textPath></text>
+    </symbol>
+
+    <symbol id="sock" viewBox="0 0 210 310">
+      <clipPath id="sockclip"><path d="M30 0 H120 V188 C120 214 136 226 166 230 C198 236 204 292 172 302 L80 302 C44 302 30 276 30 246 Z"/></clipPath>
+      <g clip-path="url(#sockclip)">
+        <rect x="0" y="0" width="210" height="310" fill="var(--base)"/>
+        <rect x="0" y="0" width="210" height="40" fill="var(--cuff)"/>
+        <g stroke="rgba(0,0,0,.09)" stroke-width="1.4">
+          <line x1="36" y1="0" x2="36" y2="40"/><line x1="44" y1="0" x2="44" y2="40"/><line x1="52" y1="0" x2="52" y2="40"/><line x1="60" y1="0" x2="60" y2="40"/><line x1="68" y1="0" x2="68" y2="40"/><line x1="76" y1="0" x2="76" y2="40"/><line x1="84" y1="0" x2="84" y2="40"/><line x1="92" y1="0" x2="92" y2="40"/><line x1="100" y1="0" x2="100" y2="40"/><line x1="108" y1="0" x2="108" y2="40"/><line x1="116" y1="0" x2="116" y2="40"/>
+        </g>
+        <rect x="0" y="46" width="210" height="7" fill="var(--s1)"/>
+        <rect x="0" y="58" width="210" height="7" fill="var(--s2)"/>
+        <ellipse cx="40" cy="268" rx="34" ry="44" fill="var(--heel)"/>
+        <ellipse cx="190" cy="272" rx="34" ry="44" fill="var(--heel)"/>
+      </g>
+      <path d="M30 0 H120 V188 C120 214 136 226 166 230 C198 236 204 292 172 302 L80 302 C44 302 30 276 30 246 Z" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cream" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--navy)">
+  <div class="label" style="position:absolute;top:14mm;left:18mm">Brand Guidelines</div>
+  <div class="label" style="position:absolute;top:14mm;right:18mm">Vol. I — Editie 2027</div>
+  <svg width="150" height="184" style="color:var(--navy);--bf:var(--ball);--banner:var(--navy);--bannertext:var(--cream);--cf2:var(--navy)"><use href="#crest"/></svg>
+  <div class="display" style="font-size:66pt;line-height:1;margin-top:8mm;letter-spacing:.01em">Padelshizzle</div>
+  <div class="label" style="margin-top:4mm;letter-spacing:.42em">Athletic &amp; Social Club</div>
+  <div style="font-style:italic;font-size:12pt;margin-top:9mm;opacity:.8">Serieus goed spul. Nooit serieus.</div>
+  <div class="label" style="position:absolute;bottom:14mm;left:0;right:0;opacity:.6">Voor intern gebruik · en voor iedereen die ooit “sorry partner” heeft gezegd</div>
+</section>
+
+<!-- ============ 2. INTRO ============ -->
+<section class="page">
+  <div class="grid2" style="grid-template-columns:1fr 1.25fr;height:100%">
+    <div>
+      <div class="label">Inhoud</div>
+      <div style="margin-top:8mm;font-size:11pt;line-height:2.05">
+        <div><span class="secno">01</span>&nbsp;&nbsp; Een woord van het bestuur</div>
+        <div><span class="secno">02</span>&nbsp;&nbsp; Merkessentie</div>
+        <div><span class="secno">03</span>&nbsp;&nbsp; Tone of voice</div>
+        <div><span class="secno">04</span>&nbsp;&nbsp; Logo &amp; insignes</div>
+        <div><span class="secno">05</span>&nbsp;&nbsp; Kleur</div>
+        <div><span class="secno">06</span>&nbsp;&nbsp; Typografie</div>
+        <div><span class="secno">07</span>&nbsp;&nbsp; Grafische elementen &amp; copy bank</div>
+        <div><span class="secno">08</span>&nbsp;&nbsp; Producttoepassingen</div>
+        <div><span class="secno">09</span>&nbsp;&nbsp; Fotografie &amp; website</div>
+      </div>
+    </div>
+    <div style="border-left:1px solid var(--line);padding-left:12mm">
+      <div class="label">01 — Een woord van het bestuur</div>
+      <h2 style="color:var(--navy)">Wij zien eruit als<br>old money. Wij spelen<br>als een verhuisdoos.</h2>
+      <p>Padel is in een paar jaar uitgegroeid tot de sport waar iedereen het over heeft — en vooral heel serieus over doet. Neon schoenen, carbon rackets van vier ton, mannen van 46 die hun bandeja filmen in slow motion.</p>
+      <p>Padelshizzle is het tegengif. We lenen de esthetiek van de Amerikaanse <em>Ivy League</em> en de country club — het crème, het navy, de crests, de kabeltruien — en vullen het met de humor van de vrijdagavondcompetitie. Het resultaat: kleding en accessoires die eruitzien alsof ze uit een archief in Connecticut komen, maar een tekst dragen die je partner aan het lachen maakt na je derde dubbele fout.</p>
+      <p>Deze gids is er om dat evenwicht te bewaken. Strak in vorm. Los in de mond.</p>
+      <div style="margin-top:8mm;font-style:italic;font-size:11pt">— Het Bestuur <span class="note" style="font-style:normal">(niet gekozen, wel aanwezig)</span></div>
+    </div>
+  </div>
+  <div class="folio"><span>Padelshizzle Athletic &amp; Social Club</span><span>02</span></div>
+</section>
+
+<!-- ============ 3. MERKESSENTIE ============ -->
+<section class="page navy">
+  <div class="label" style="opacity:.75">02 — Merkessentie</div>
+  <h2 style="font-size:40pt;max-width:220mm;margin-top:6mm">De country club voor mensen die nooit tot een country club zouden worden toegelaten.</h2>
+  <div class="grid3" style="margin-top:12mm">
+    <div style="border-top:1px solid rgba(242,235,221,.35);padding-top:5mm">
+      <div class="secno">I.</div>
+      <h3 style="margin-top:2mm">Old money look</h3>
+      <p class="small">Klassiek, rustig, ingetogen. Crème, navy, groen. Serifletters, crests, strepen. Het product moet er in 2045 nog steeds goed uitzien. Geen neon, geen gradients, geen vlammen.</p>
+    </div>
+    <div style="border-top:1px solid rgba(242,235,221,.35);padding-top:5mm">
+      <div class="secno">II.</div>
+      <h3 style="margin-top:2mm">New money humor</h3>
+      <p class="small">De grap zit in de tekst, nooit in de vorm. Hoe deftiger de typografie, hoe harder de punchline landt. “Lob &amp; Order” in goudborduursel is grappiger dan in Comic Sans.</p>
+    </div>
+    <div style="border-top:1px solid rgba(242,235,221,.35);padding-top:5mm">
+      <div class="secno">III.</div>
+      <h3 style="margin-top:2mm">Clubgevoel</h3>
+      <p class="small">Wie Padelshizzle draagt, is lid. Van niks officieels, maar toch. Het gaat om de derde helft, de bitterballen en het gedeelde trauma van de achterwand.</p>
+    </div>
+  </div>
+  <div style="position:absolute;left:18mm;right:18mm;bottom:20mm;display:flex;gap:10mm;align-items:center">
+    <div class="label" style="opacity:.75">In één zin</div>
+    <div style="font-family:'Libre Caslon Display';font-size:20pt;font-style:italic">Ralph Lauren aan de buitenkant. Kroegpraat aan de binnenkant.</div>
+  </div>
+  <div class="folio"><span>Merkessentie</span><span>03</span></div>
+</section>
+
+<!-- ============ 4. TONE OF VOICE ============ -->
+<section class="page">
+  <div class="label">03 — Tone of voice</div>
+  <h2 style="color:var(--navy)">Deftig gezegd. Niet zo bedoeld.</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.3fr;gap:12mm">
+    <div>
+      <p>We praten als de voorzitter van een eerbiedwaardige club — die net drie biertjes op heeft. De zelfspot gaat altijd over <em>ons</em>: de gemiddelde padeller die zich iets te serieus neemt. Nooit over beginners, nooit over anderen.</p>
+      <div style="margin-top:6mm">
+        <h3 style="color:var(--green)">Vier huisregels</h3>
+        <p class="small"><b>1. Formeel in vorm.</b> Latijn, “Est.”, “Dept.”, “Members Only”. Het kader is chic.</p>
+        <p class="small"><b>2. Herkenbaar in inhoud.</b> De grap moet gebeurd zijn op elke baan in Nederland: de bal die “echt in was”, de partner die alles laat lopen, de elleboog.</p>
+        <p class="small"><b>3. Droog, nooit schreeuwerig.</b> Geen uitroeptekens. Geen emoji. De grap mag even duren.</p>
+        <p class="small"><b>4. Lachen mét, niet óm.</b> Iedereen moet de tas kunnen dragen naar zijn eigen club.</p>
+      </div>
+    </div>
+    <div>
+      <table style="width:100%;border-collapse:collapse;font-size:8.8pt">
+        <tr><th class="label" style="text-align:left;padding:2mm 0;border-bottom:1px solid var(--navy);color:var(--bordeaux)">Liever niet</th><th class="label" style="text-align:left;padding:2mm 0 2mm 6mm;border-bottom:1px solid var(--navy);color:var(--green)">Wel zo</th></tr>
+        <tr><td style="padding:3mm 0;border-bottom:1px solid var(--line)">NEW DROP!!! 🔥 Shop nu de nieuwe collectie</td><td style="padding:3mm 0 3mm 6mm;border-bottom:1px solid var(--line);font-style:italic">De herfstcollectie is binnen. Net als je partner, om half elf, met een excuus.</td></tr>
+        <tr><td style="padding:3mm 0;border-bottom:1px solid var(--line)">Premium padeltas met veel opbergruimte</td><td style="padding:3mm 0 3mm 6mm;border-bottom:1px solid var(--line);font-style:italic">Ruimte voor twee rackets, drie ballen en één onuitgesproken frustratie.</td></tr>
+        <tr><td style="padding:3mm 0;border-bottom:1px solid var(--line)">Gratis verzending vanaf €75</td><td style="padding:3mm 0 3mm 6mm;border-bottom:1px solid var(--line);font-style:italic">Gratis verzending vanaf €75. Ongeveer één baanhuur in Amsterdam.</td></tr>
+        <tr><td style="padding:3mm 0;border-bottom:1px solid var(--line)">Uitverkocht</td><td style="padding:3mm 0 3mm 6mm;border-bottom:1px solid var(--line);font-style:italic">Uitverkocht. Sneller weg dan jij bij een smash op je lichaam.</td></tr>
+        <tr><td style="padding:3mm 0;border-bottom:1px solid var(--line)">Word lid van onze nieuwsbrief</td><td style="padding:3mm 0 3mm 6mm;border-bottom:1px solid var(--line);font-style:italic">Schrijf je in voor de Clubbrief. Contributie: €0. Verplichte aanwezigheid: nul.</td></tr>
+        <tr><td style="padding:3mm 0">Fout: pagina niet gevonden (404)</td><td style="padding:3mm 0 3mm 6mm;font-style:italic">404 — Deze pagina ligt net als je lob: achter het glas, onbereikbaar.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="folio"><span>Tone of voice</span><span>04</span></div>
+</section>
+
+<!-- ============ 5. LOGO ============ -->
+<section class="page cream">
+  <div class="label">04 — Logo &amp; insignes</div>
+  <h2 style="color:var(--navy)">Eén club, vier insignes.</h2>
+  <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6mm;margin-top:4mm;height:96mm">
+    <div style="background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);position:relative">
+      <div class="display" style="font-size:38pt">Padelshizzle</div>
+      <div class="label" style="margin-top:2mm;letter-spacing:.42em;font-size:6.5pt">Athletic &amp; Social Club</div>
+      <div class="note" style="position:absolute;bottom:4mm;left:5mm">A · Woordmerk — primair</div>
+    </div>
+    <div style="background:var(--navy);display:flex;align-items:center;justify-content:center;position:relative">
+      <svg width="104" height="128" style="color:var(--cream);--bf:var(--ball);--banner:var(--cream);--bannertext:var(--navy);--cf2:var(--navy)"><use href="#crest"/></svg>
+      <div class="note" style="position:absolute;bottom:4mm;left:5mm;color:rgba(242,235,221,.7)">B · Crest — patches &amp; borduur</div>
+    </div>
+    <div style="background:var(--paper);display:flex;align-items:center;justify-content:center;position:relative">
+      <svg width="120" height="120" viewBox="0 0 120 120" style="color:var(--green)">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <text x="50" y="80" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="58" fill="currentColor">P</text>
+        <text x="70" y="86" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="58" fill="var(--bordeaux)" opacity=".92">S</text>
+      </svg>
+      <div class="note" style="position:absolute;bottom:4mm;left:5mm">C · Monogram — klein formaat</div>
+    </div>
+    <div style="background:var(--green);display:flex;align-items:center;justify-content:center;position:relative">
+      <svg width="150" height="110" viewBox="0 0 150 110">
+        <path id="arcV" d="M10 78 Q75 22 140 78" fill="none"/>
+        <text class="varsity" font-family="Graduate" font-size="21" fill="var(--cream)" letter-spacing="1"><textPath href="#arcV" startOffset="50%" text-anchor="middle">SHIZZLE</textPath></text>
+        <text x="75" y="90" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.5" letter-spacing="2.5" fill="var(--ball)">ATHLETIC DEPT.</text>
+      </svg>
+      <div class="note" style="position:absolute;bottom:4mm;left:5mm;color:rgba(242,235,221,.7)">D · Varsity — sweaters &amp; tees</div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:7mm;gap:10mm">
+    <p class="small"><b>Woordmerk.</b> Altijd in Libre Caslon Display, titelcase, nooit in hoofdletters gestapeld. Het woord “shizzle” in een chique schreefletter ís de grap — laat het staan.</p>
+    <p class="small"><b>Vrije ruimte.</b> Minimaal de hoogte van de “P” rondom. Kleinste formaat woordmerk: 25 mm print / 120 px digitaal. Daaronder: monogram.</p>
+    <p class="small"><b>Crest &amp; motto.</b> <em>Non Sumus Serii</em> — “wij zijn niet serieus”. Het enige stuk Latijn dat we kennen, dus we gebruiken het overal.</p>
+  </div>
+  <div class="folio"><span>Logo &amp; insignes</span><span>05</span></div>
+</section>
+
+<!-- ============ 6. LOGO MISUSE ============ -->
+<section class="page">
+  <div class="label">04 — Logo &amp; insignes</div>
+  <h2 style="color:var(--navy)">Wat we niet doen. <span style="font-style:italic;opacity:.6">Nooit.</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:6mm">
+    <div>
+      <div style="height:48mm;background:#111;display:flex;align-items:center;justify-content:center"><div style="font-family:Inter;font-weight:900;font-style:italic;font-size:20pt;color:#c6ff00;text-shadow:0 0 8px #c6ff00">PADELSHIZZLE</div></div>
+      <p class="small" style="margin-top:3mm"><b>Geen neon.</b> Dit is geen padelhal in een bedrijventerrein uit 2021.</p>
+    </div>
+    <div>
+      <div style="height:48mm;background:var(--cream);display:flex;align-items:center;justify-content:center"><div class="display" style="font-size:22pt;color:var(--navy);transform:scaleX(1.6) scaleY(.7)">Padelshizzle</div></div>
+      <p class="small" style="margin-top:3mm"><b>Niet uitrekken.</b> Het logo is geen hamstring na een avondje zonder warming-up.</p>
+    </div>
+    <div>
+      <div style="height:48mm;background:linear-gradient(120deg,#ff3cac,#784ba0,#2b86c5);display:flex;align-items:center;justify-content:center"><div class="display" style="font-size:22pt;color:#fff">Padelshizzle</div></div>
+      <p class="small" style="margin-top:3mm"><b>Geen gradients.</b> Een country club heeft geen regenboog. Hooguit een regenbui.</p>
+    </div>
+    <div>
+      <div style="height:48mm;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center"><div class="display" style="font-size:20pt;color:var(--navy)">Padelshizzle 🎾🔥💯</div></div>
+      <p class="small" style="margin-top:3mm"><b>Geen emoji.</b> Wie uitleg nodig heeft bij de grap, is geen lid.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:10mm;gap:14mm">
+    <div>
+      <h3 style="color:var(--green)">Toegestane combinaties</h3>
+      <div style="display:flex;gap:3mm;margin-top:2mm">
+        <div style="flex:1;height:18mm;background:var(--cream);color:var(--navy);display:flex;align-items:center;justify-content:center" class="display">Padelshizzle</div>
+        <div style="flex:1;height:18mm;background:var(--navy);color:var(--cream);display:flex;align-items:center;justify-content:center" class="display">Padelshizzle</div>
+        <div style="flex:1;height:18mm;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:center" class="display">Padelshizzle</div>
+        <div style="flex:1;height:18mm;background:var(--paper);border:1px solid var(--line);color:var(--bordeaux);display:flex;align-items:center;justify-content:center" class="display">Padelshizzle</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="color:var(--bordeaux)">En verder</h3>
+      <p class="small">Geen schaduwen, geen 3D, geen racket “in” het woord geplakt, geen bal als stip op de i. Geen schuine letters “voor de dynamiek”. Dynamiek is iets voor je voetenwerk — en ook dat valt tegen.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Logo — misbruik</span><span>06</span></div>
+</section>
+
+<!-- ============ 7. KLEUR ============ -->
+<section class="page cream">
+  <div class="label">05 — Kleur</div>
+  <h2 style="color:var(--navy)">Een palet uit het clubhuis.</h2>
+  <div style="display:grid;grid-template-columns:2.2fr 1.6fr 1.2fr 1fr 1fr 1fr;height:84mm;margin-top:4mm">
+    <div style="background:var(--paper);border:1px solid var(--line);padding:5mm;display:flex;flex-direction:column;justify-content:flex-end;color:var(--navy)"><div class="display" style="font-size:15pt">Clubhuis Crème</div><div class="note">#F2EBDD / #F8F4EA papier<br>Basis. Achtergronden, tassen, sokken.</div></div>
+    <div style="background:var(--navy);padding:5mm;display:flex;flex-direction:column;justify-content:flex-end;color:var(--cream)"><div class="display" style="font-size:15pt">Baseline Navy</div><div class="note">#1C2640<br>Tekst, logo, hoofdkleur.</div></div>
+    <div style="background:var(--green);padding:5mm;display:flex;flex-direction:column;justify-content:flex-end;color:var(--cream)"><div class="display" style="font-size:15pt">Bandeja Groen</div><div class="note">#2E4636<br>Gravel-, gras- &amp; clubgevoel.</div></div>
+    <div style="background:var(--bordeaux);padding:5mm;display:flex;flex-direction:column;justify-content:flex-end;color:var(--cream)"><div class="display" style="font-size:13pt">Derde-Helft Bordeaux</div><div class="note">#6E2232<br>Accent.</div></div>
+    <div style="background:var(--tan);padding:5mm;display:flex;flex-direction:column;justify-content:flex-end;color:var(--navy)"><div class="display" style="font-size:13pt">Grip Tan</div><div class="note" style="color:rgba(28,38,64,.75)">#B4946A<br>Leer, labels.</div></div>
+    <div style="background:var(--ball);padding:5mm;display:flex;flex-direction:column;justify-content:flex-end;color:var(--navy)"><div class="display" style="font-size:13pt">Oud Ballengeel</div><div class="note" style="color:rgba(28,38,64,.75)">#D3C15B<br>Spaarzaam.</div></div>
+  </div>
+  <div class="grid2" style="margin-top:8mm;gap:14mm">
+    <div>
+      <h3>Verhouding</h3>
+      <div style="display:flex;height:6mm;margin:2mm 0 3mm">
+        <div style="flex:55;background:var(--paper);border:1px solid var(--line)"></div><div style="flex:25;background:var(--navy)"></div><div style="flex:12;background:var(--green)"></div><div style="flex:4;background:var(--bordeaux)"></div><div style="flex:2;background:var(--tan)"></div><div style="flex:2;background:var(--ball)"></div>
+      </div>
+      <p class="small">55% crème · 25% navy · 12% groen · de rest accent. Het ballengeel is bewust gedempt: de knipoog naar de padelbal, maar dan alsof hij twintig jaar in een kast in Wassenaar heeft gelegen.</p>
+    </div>
+    <div>
+      <h3>Waarom geen fel geel?</h3>
+      <p class="small">Fluogeel is de kleur van elke andere padelwinkel. Wij willen opvallen door rust. Op een baan vol neon is een crème sok met een navy streep het meest gedurfde statement dat je kunt maken.</p>
+    </div>
+  </div>
+  <div class="folio"><span>Kleur</span><span>07</span></div>
+</section>
+
+<!-- ============ 8. TYPOGRAFIE ============ -->
+<section class="page">
+  <div class="label">06 — Typografie</div>
+  <h2 style="color:var(--navy)">Letters met een stamboom.</h2>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14mm;margin-top:4mm">
+    <div>
+      <div style="border-top:1px solid var(--line);padding:4mm 0;display:grid;grid-template-columns:38mm 1fr;gap:6mm;align-items:baseline">
+        <div class="label" style="color:var(--muted)">Display<br><span style="letter-spacing:.05em;text-transform:none;font-size:7pt">Libre Caslon Display</span></div>
+        <div class="display" style="font-size:34pt;color:var(--navy);line-height:1.05">Lob &amp; Order</div>
+      </div>
+      <div style="border-top:1px solid var(--line);padding:4mm 0;display:grid;grid-template-columns:38mm 1fr;gap:6mm;align-items:baseline">
+        <div class="label" style="color:var(--muted)">Tekst<br><span style="letter-spacing:.05em;text-transform:none;font-size:7pt">Libre Caslon Text</span></div>
+        <div style="font-size:10.5pt;line-height:1.5">Opgericht door mensen die hun backhand in de garage parkeerden. <em>Cursief voor de ondertoon, voor het fluisteren aan het net.</em></div>
+      </div>
+      <div style="border-top:1px solid var(--line);padding:4mm 0;display:grid;grid-template-columns:38mm 1fr;gap:6mm;align-items:baseline">
+        <div class="label" style="color:var(--muted)">Labels<br><span style="letter-spacing:.05em;text-transform:none;font-size:7pt">Inter Medium, spatie 20%</span></div>
+        <div class="label" style="font-size:9pt;color:var(--navy)">Members only · Talent optional</div>
+      </div>
+      <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4mm 0;display:grid;grid-template-columns:38mm 1fr;gap:6mm;align-items:baseline">
+        <div class="label" style="color:var(--muted)">Varsity<br><span style="letter-spacing:.05em;text-transform:none;font-size:7pt">Graduate — alleen op product</span></div>
+        <div class="varsity" style="font-size:26pt;color:var(--green)">GLASS WALL U.</div>
+      </div>
+    </div>
+    <div>
+      <h3>Regels</h3>
+      <p class="small">Koppen in Caslon Display, rustig, ruim, nooit vet. Hiërarchie maak je met grootte en wit, niet met gewicht.</p>
+      <p class="small">Labels in Inter, altijd hoofdletters met ruime spatiëring — dat is de “Dept. of Athletics”-stem.</p>
+      <p class="small">Graduate is de enige uitzondering op de rust: varsitybogen op sweaters, sokken en tassen. Nooit op de website voor lopende tekst.</p>
+      <div style="margin-top:8mm;background:var(--cream);padding:6mm;color:var(--navy)">
+        <div class="label" style="opacity:.7">Alle fonts zijn gratis</div>
+        <p class="small" style="margin-top:2mm">Libre Caslon, Graduate en Inter staan op Google Fonts — dus direct bruikbaar in Shopify, Canva en bij de borduurder.</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Typografie</span><span>08</span></div>
+</section>
+
+<!-- ============ 9. GRAFISCHE ELEMENTEN & COPY BANK ============ -->
+<section class="page green">
+  <div class="label" style="opacity:.75">07 — Grafische elementen &amp; copy bank</div>
+  <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:14mm;margin-top:5mm">
+    <div>
+      <h2 style="font-size:28pt">Strepen, stempels &amp; serieuze onzin.</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:5mm">
+        <div style="height:26mm;background:repeating-linear-gradient(0deg,var(--cream) 0 9px,var(--navy) 9px 18px)"></div>
+        <div style="height:26mm;background:repeating-linear-gradient(90deg,var(--cream) 0 4px,var(--green) 4px 14px,var(--bordeaux) 14px 16px,var(--green) 16px 26px)"></div>
+        <div style="height:30mm;border:1.5px solid var(--cream);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+          <div class="label" style="font-size:6pt">Officieel goedgekeurd</div>
+          <div class="display" style="font-size:12pt;font-style:italic;margin:1mm 0">door niemand</div>
+          <div class="label" style="font-size:6pt">Dept. of Padel</div>
+        </div>
+        <div style="height:30mm;border:1.5px solid var(--ball);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ball)">
+          <div class="label" style="font-size:6pt">Lid sinds</div>
+          <div class="display" style="font-size:14pt">de eerste les</div>
+          <div class="label" style="font-size:6pt">No. 000427</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:4mm">Rugbystrepen, regimental-ties, ovale stempels, lidmaatschapsnummers. Patches altijd geborduurd, nooit geprint.</p>
+    </div>
+    <div>
+      <div class="label" style="opacity:.75;margin-bottom:3mm">Copy bank — voor prints, borduur &amp; captions</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;font-size:9pt;line-height:1.35">
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Non Sumus Serii</span><br><span class="note">“Wij zijn niet serieus.” Het motto.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Lobus Ergo Sum</span><br><span class="note">Ik lob, dus ik ben.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Bandeja Country Club</span><br><span class="note">Members only. Talent optional.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Lob &amp; Order</span><br><span class="note">Special Victims of the Back Wall.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Glass Wall University</span><br><span class="note">Class of “bijna gehaald”.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Vibora? Nooit van gehoord.</span><br><span class="note">Voor op sokken &amp; caps.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Ik speel voor de derde helft</span><br><span class="note">De achterkant van elke tas.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Was die in? (Nee.)</span><br><span class="note">Zool van de sok.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Padel Elbow Society</span><br><span class="note">Est. bij de derde smash.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Weekend Warrior</span><br><span class="note">Weekday Fysiotherapeut.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Old money. New elbow.</span><br><span class="note">Voor de 40+ crowd.</span></div>
+        <div style="padding:2.2mm 0;border-bottom:1px solid rgba(242,235,221,.2)"><span class="display" style="font-size:12pt">Sorry partner.</span><br><span class="note">Het meest gezegde woord op de baan.</span></div>
+        <div style="padding:2.2mm 0"><span class="display" style="font-size:12pt">Dept. of Questionable Volleys</span><br><span class="note">Varsity-sweater.</span></div>
+        <div style="padding:2.2mm 0"><span class="display" style="font-size:12pt">Ranked #1</span><br><span class="note">In mijn eigen hoofd.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Grafische elementen</span><span>09</span></div>
+</section>
+
+<!-- ============ 10. CLUB RULES ============ -->
+<section class="page cream" style="display:grid;grid-template-columns:1fr 1fr;gap:16mm;align-items:center">
+  <div style="color:var(--navy)">
+    <div class="label">07 — Grafische elementen</div>
+    <h2>De Clubreglementen</h2>
+    <p>Een vast terugkerend element: “de regels” van de club. Te gebruiken op de binnenkant van een tasflap, op een hangtag, als poster in het clubhuis of als website-footer. Altijd genummerd, altijd stellig, altijd onzin.</p>
+    <p class="note" style="margin-top:5mm">Tip: laat klanten nieuwe regels insturen. Elke maand kiest het bestuur er één voor op een limited-editie sok.</p>
+  </div>
+  <div style="background:var(--paper);border:1px solid var(--navy);padding:9mm 10mm;color:var(--navy);outline:1px solid var(--navy);outline-offset:-3mm">
+    <div style="text-align:center">
+      <svg width="46" height="56" style="margin:0 auto;color:var(--navy);--bf:var(--ball);--banner:var(--navy);--bannertext:var(--cream);--cf2:var(--navy)"><use href="#crest"/></svg>
+      <div class="label" style="margin-top:2mm">Padelshizzle Athletic &amp; Social Club</div>
+      <div class="display" style="font-size:20pt;margin-top:1mm">Reglement van Orde</div>
+    </div>
+    <ol style="margin-top:5mm;padding-left:6mm;font-size:9.2pt;line-height:1.65">
+      <li>Een bal die je niet goed zag, was uit.</li>
+      <li>Een bal van je partner die je niet goed zag, was ook uit.</li>
+      <li>Een fout is altijd te wijten aan de wind. Ook indoor.</li>
+      <li>Wie verliest, haalt het eerste rondje. Wie wint, het tweede.</li>
+      <li>Het racket was niet goedkoop. Dat moet je weten.</li>
+      <li>Over de bandeja wordt niet gesproken, alleen gedemonstreerd.</li>
+      <li>Wie zijn eigen punt filmt, trakteert.</li>
+    </ol>
+    <div class="label" style="text-align:center;margin-top:4mm;font-size:6.5pt;opacity:.7">Non Sumus Serii</div>
+  </div>
+  <div class="folio"><span>Clubreglementen</span><span>10</span></div>
+</section>
+
+<!-- ============ 11. PRODUCT: TAS ============ -->
+<section class="page">
+  <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:12mm;height:100%">
+    <div style="background:var(--cream);margin:-16mm 0 -16mm -18mm;padding:14mm 10mm;display:flex;flex-direction:column;justify-content:center;gap:8mm">
+      <!-- front of bag -->
+      <svg viewBox="0 -10 620 340" width="100%">
+        <ellipse cx="310" cy="316" rx="250" ry="10" fill="rgba(0,0,0,.08)"/>
+        <!-- handles -->
+        <path d="M220 110 C228 30 392 30 400 110" fill="none" stroke="#8d7150" stroke-width="16" stroke-linecap="round"/>
+        <path d="M220 110 C228 30 392 30 400 110" fill="none" stroke="var(--tan)" stroke-width="11" stroke-linecap="round"/>
+        <path d="M220 110 C228 30 392 30 400 110" fill="none" stroke="#f2ebdd" stroke-width="1" stroke-dasharray="4 4" opacity=".7"/>
+        <clipPath id="bagclip"><rect x="40" y="100" width="540" height="210" rx="100"/></clipPath>
+        <g clip-path="url(#bagclip)">
+          <rect x="40" y="100" width="540" height="210" fill="var(--navy)"/>
+          <rect x="40" y="175" width="540" height="62" fill="var(--cream)"/>
+          <rect x="40" y="166" width="540" height="4" fill="var(--green)"/>
+          <rect x="40" y="242" width="540" height="4" fill="var(--green)"/>
+          <rect x="40" y="248" width="540" height="2" fill="var(--bordeaux)"/>
+          <path d="M70 118 Q310 96 550 118" stroke="#0e1424" stroke-width="3" fill="none"/>
+          <path d="M70 118 Q310 96 550 118" stroke="#9aa0ad" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+        </g>
+        <rect x="40" y="100" width="540" height="210" rx="100" fill="none" stroke="rgba(0,0,0,.25)"/>
+        <!-- leather tabs -->
+        <rect x="208" y="102" width="26" height="32" rx="3" fill="var(--tan)"/>
+        <rect x="386" y="102" width="26" height="32" rx="3" fill="var(--tan)"/>
+        <!-- crest patch -->
+        <circle cx="135" cy="206" r="52" fill="var(--paper)" stroke="var(--tan)" stroke-width="3"/>
+        <circle cx="135" cy="206" r="46" fill="none" stroke="var(--navy)" stroke-width="1" stroke-dasharray="2 2"/>
+        <svg x="103" y="166" width="64" height="80" style="color:var(--navy);--bf:var(--ball);--banner:var(--navy);--bannertext:var(--cream);--cf2:var(--navy)"><use href="#crest"/></svg>
+        <text x="370" y="214" text-anchor="middle" font-family="Libre Caslon Display" font-size="30" fill="var(--navy)" letter-spacing="1.5">Bandeja Country Club</text>
+        <text x="370" y="231" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.5" fill="var(--green)" letter-spacing="3.5">MEMBERS ONLY · TALENT OPTIONAL</text>
+        <!-- luggage tag -->
+        <line x1="406" y1="104" x2="492" y2="40" stroke="var(--tan)" stroke-width="2"/>
+        <g transform="translate(482 22) rotate(10)">
+          <rect x="0" y="0" width="120" height="58" rx="6" fill="var(--tan)"/>
+          <circle cx="12" cy="29" r="4" fill="var(--cream)"/>
+          <text x="66" y="22" text-anchor="middle" font-family="Inter" font-weight="600" font-size="6.5" letter-spacing="1.5" fill="var(--navy)">INDIEN GEVONDEN</text>
+          <text x="66" y="38" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="10" fill="var(--navy)">retour naar de bar</text>
+          <text x="66" y="50" text-anchor="middle" font-family="Inter" font-size="5.5" letter-spacing="1" fill="var(--navy)">EIGENAAR IS DAAR TOCH</text>
+        </g>
+        <!-- feet -->
+        <rect x="150" y="306" width="22" height="6" rx="2" fill="#0e1424"/><rect x="448" y="306" width="22" height="6" rx="2" fill="#0e1424"/>
+      </svg>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:center">
+        <!-- back side -->
+        <svg viewBox="0 0 620 300" width="100%">
+          <clipPath id="bagclip2"><rect x="40" y="60" width="540" height="210" rx="100"/></clipPath>
+          <g clip-path="url(#bagclip2)">
+            <rect x="40" y="60" width="540" height="210" fill="var(--paper)"/>
+            <rect x="40" y="60" width="540" height="28" fill="var(--navy)"/>
+            <rect x="40" y="242" width="540" height="28" fill="var(--navy)"/>
+          </g>
+          <rect x="40" y="60" width="540" height="210" rx="100" fill="none" stroke="rgba(0,0,0,.25)"/>
+          <text x="310" y="160" text-anchor="middle" font-family="Libre Caslon Display" font-size="38" fill="var(--navy)">Ik speel voor</text>
+          <text x="310" y="204" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="38" fill="var(--bordeaux)">de derde helft.</text>
+        </svg>
+        <div class="note">Achterzijde — crème canvas, navy biezen. De tekst staat op de kant die naar de bar wijst.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center">
+      <div class="label">08 — Producttoepassing</div>
+      <h2 style="color:var(--navy);font-size:30pt">De Clubtas</h2>
+      <p class="small">Een thermo-padeltas die eruitziet als een weekendtas uit een catalogus van 1987. Navy gecoat canvas, crème rugbyband, leren handvatten in Grip Tan.</p>
+      <div class="rule"></div>
+      <table style="font-size:8pt;line-height:1.6;border-collapse:collapse;width:100%">
+        <tr><td class="label" style="font-size:6.5pt;padding:1mm 0;color:var(--muted)">Voorzijde</td><td>“Bandeja Country Club”</td></tr>
+        <tr><td class="label" style="font-size:6.5pt;padding:1mm 0;color:var(--muted)">Achterzijde</td><td>“Ik speel voor de derde helft.”</td></tr>
+        <tr><td class="label" style="font-size:6.5pt;padding:1mm 0;color:var(--muted)">Patch</td><td>Geborduurde crest, Ø 9 cm</td></tr>
+        <tr><td class="label" style="font-size:6.5pt;padding:1mm 0;color:var(--muted)">Hangtag</td><td>Leer — “Indien gevonden: retour naar de bar”</td></tr>
+        <tr><td class="label" style="font-size:6.5pt;padding:1mm 0;color:var(--muted)">Binnenvoering</td><td>Groen, met het Reglement van Orde</td></tr>
+        <tr><td class="label" style="font-size:6.5pt;padding:1mm 0;color:var(--muted)">Rits-trekker</td><td>Mini padelbal in Oud Ballengeel</td></tr>
+      </table>
+      <p class="note" style="margin-top:5mm">Productnaam in de shop: <em>“The Clubhouse Holdall — ruimte voor 2 rackets en 1 ego.”</em></p>
+    </div>
+  </div>
+  <div class="folio"><span>Product — tas</span><span>11</span></div>
+</section>
+
+<!-- ============ 12. PRODUCT: SOKKEN ============ -->
+<section class="page cream">
+  <div class="label">08 — Producttoepassing</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <h2 style="color:var(--navy);font-size:30pt;margin-bottom:2mm">De Sokkenlade</h2>
+    <p class="small" style="max-width:110mm;color:var(--navy);margin-bottom:3mm">Crew socks in zware katoen-rib. Het is het eerste wat je partner ziet als je weer eens te laat bent voor een lob — dus de sok moet iets zeggen.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:3mm">
+    <!-- sock 1 -->
+    <div style="background:var(--paper);padding:5mm 5mm 4mm">
+      <svg viewBox="0 0 210 310" height="92mm" style="margin:0 auto;--base:var(--cream);--cuff:var(--cream);--s1:var(--navy);--s2:var(--green);--heel:var(--navy)">
+        <use href="#sock"/>
+        <text x="75" y="120" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="26" fill="var(--navy)">PS</text>
+        <text x="75" y="140" text-anchor="middle" font-family="Inter" font-weight="600" font-size="5" letter-spacing="1" fill="var(--navy)">ATHLETIC &amp; SOCIAL</text>
+        <text x="115" y="288" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="9" fill="var(--navy)">Was die in? (Nee.)</text>
+      </svg>
+      <div class="display" style="font-size:13pt;color:var(--navy);margin-top:3mm">The Club Sock</div>
+      <p class="note">Crème, tennisstreep in navy &amp; groen. Op de zool: <em>“Was die in? (Nee.)”</em></p>
+    </div>
+    <!-- sock 2 -->
+    <div style="background:var(--paper);padding:5mm 5mm 4mm">
+      <svg viewBox="0 0 210 310" height="92mm" style="margin:0 auto;--base:var(--navy);--cuff:var(--navy);--s1:var(--cream);--s2:var(--bordeaux);--heel:var(--bordeaux)">
+        <use href="#sock"/>
+        <svg x="48" y="82" width="54" height="66" style="color:var(--cream);--bf:var(--ball);--banner:var(--cream);--bannertext:var(--navy);--cf2:var(--navy)"><use href="#crest"/></svg>
+        <text x="75" y="172" text-anchor="middle" font-family="Libre Caslon Display" font-size="14" fill="var(--cream)">Lob &amp; Order</text>
+        <text x="115" y="288" text-anchor="middle" font-family="Inter" font-weight="600" font-size="6" letter-spacing="1" fill="var(--cream)">BACK WALL UNIT</text>
+      </svg>
+      <div class="display" style="font-size:13pt;color:var(--navy);margin-top:3mm">Lob &amp; Order</div>
+      <p class="note">Navy met geborduurde crest. Bordeaux hiel en teen. Zool: <em>“Back Wall Unit.”</em></p>
+    </div>
+    <!-- sock 3 -->
+    <div style="background:var(--paper);padding:5mm 5mm 4mm">
+      <svg viewBox="0 0 210 310" height="92mm" style="margin:0 auto;--base:var(--green);--cuff:var(--cream);--s1:var(--green);--s2:var(--ball);--heel:var(--cream)">
+        <use href="#sock"/>
+        <path id="sarc" d="M38 128 Q75 98 112 128" fill="none"/>
+        <text font-family="Graduate" font-size="15" fill="var(--cream)"><textPath href="#sarc" startOffset="50%" text-anchor="middle">VIBORA?</textPath></text>
+        <text x="75" y="150" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="10" fill="var(--cream)">Nooit van gehoord.</text>
+        <text x="115" y="288" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="9" fill="var(--cream)">Sorry partner.</text>
+      </svg>
+      <div class="display" style="font-size:13pt;color:var(--navy);margin-top:3mm">The Varsity Vibora</div>
+      <p class="note">Bandeja groen, crème hiel &amp; teen. Varsity-boog. Zool: <em>“Sorry partner.”</em></p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:4mm;color:var(--navy)">Verpakking: per drie in een crème doosje met de tekst <em>“Drie paar. Eén voor elke set die je verliest.”</em></p>
+  <div class="folio" style="color:var(--navy)"><span>Product — sokken</span><span>12</span></div>
+</section>
+
+<!-- ============ 13. PRODUCT: APPAREL ============ -->
+<section class="page">
+  <div class="label">08 — Producttoepassing</div>
+  <h2 style="color:var(--navy);font-size:30pt;margin-bottom:4mm">Clubkleding</h2>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6mm">
+    <!-- sweatshirt -->
+    <div style="background:var(--cream);padding:6mm;display:flex;flex-direction:column">
+      <svg viewBox="0 0 400 400" height="92mm" style="margin:0 auto">
+        <path d="M160 30 C172 58 228 58 240 30 L312 50 L388 118 L372 340 L330 340 L320 170 L320 392 L80 392 L80 170 L70 340 L28 340 L12 118 L88 50 Z" fill="var(--green)"/>
+        <path d="M160 30 C172 58 228 58 240 30 L248 34 C236 72 164 72 152 34 Z" fill="#253b2d"/>
+        <rect x="80" y="372" width="240" height="20" fill="#253b2d"/>
+        <path d="M30 322 L72 322 L70 340 L28 340 Z" fill="#253b2d"/><path d="M328 322 L370 322 L372 340 L330 340 Z" fill="#253b2d"/>
+        <path d="M200 70 L194 86 L206 86 Z" fill="#253b2d"/>
+        <path id="sweatArc" d="M84 204 Q200 104 316 204" fill="none"/>
+        <text font-family="Graduate" font-size="25" fill="var(--cream)" letter-spacing="1"><textPath href="#sweatArc" startOffset="50%" text-anchor="middle">PADELSHIZZLE</textPath></text>
+        <text x="200" y="214" text-anchor="middle" font-family="Graduate" font-size="16" fill="var(--ball)">DEPT. OF</text>
+        <text x="200" y="236" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="19" fill="var(--cream)">Questionable Volleys</text>
+        <text x="200" y="262" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8" letter-spacing="3" fill="var(--cream)" opacity=".8">EST. TUSSEN TWEE BIERTJES</text>
+      </svg>
+      <div class="display" style="font-size:13pt;color:var(--navy);margin-top:2mm">Varsity Crewneck</div>
+      <p class="note">Zware loopback-katoen. Vintage flock-print. Sweater is het hoofdproduct — de Aimé Leon Dore-referentie in zijn puurste vorm.</p>
+    </div>
+    <!-- cap -->
+    <div style="background:var(--cream);padding:6mm;display:flex;flex-direction:column">
+      <svg viewBox="0 0 300 220" height="56mm" style="margin:8mm auto 0">
+        <ellipse cx="150" cy="206" rx="120" ry="8" fill="rgba(0,0,0,.08)"/>
+        <path d="M30 140 C30 60 85 24 150 24 C215 24 270 60 270 140 Z" fill="var(--navy)"/>
+        <path d="M150 24 L150 140 M95 36 C80 70 76 110 80 140 M205 36 C220 70 224 110 220 140" stroke="#121a2e" stroke-width="1.5" fill="none"/>
+        <circle cx="150" cy="25" r="6" fill="#121a2e"/>
+        <path d="M18 138 C70 160 230 160 282 138 C296 162 260 196 150 196 C40 196 4 162 18 138 Z" fill="#141c31"/>
+        <path d="M28 146 C80 164 220 164 272 146" stroke="#2a3552" stroke-dasharray="3 3" fill="none"/>
+        <text x="150" y="96" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="24" fill="var(--cream)">Lobus Ergo Sum</text>
+        <text x="150" y="116" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7" letter-spacing="2.5" fill="var(--ball)">PADELSHIZZLE A.&amp;S.C.</text>
+      </svg>
+      <div style="flex:1"></div>
+      <div class="display" style="font-size:13pt;color:var(--navy)">The Dad Cap</div>
+      <p class="note">Ongestructureerd 6-panel, gewassen navy. Borduur in crème. Achterop klein: <em>“Ranked #1 in mijn eigen hoofd.”</em></p>
+    </div>
+    <!-- towel + balls -->
+    <div style="display:grid;grid-template-rows:1fr 1fr;gap:6mm">
+      <div style="background:var(--cream);padding:5mm;display:flex;gap:4mm;align-items:center">
+        <svg viewBox="0 0 120 170" width="34mm">
+          <rect x="10" y="5" width="100" height="160" fill="var(--paper)" stroke="rgba(0,0,0,.12)"/>
+          <rect x="10" y="20" width="100" height="10" fill="var(--navy)"/><rect x="10" y="34" width="100" height="4" fill="var(--bordeaux)"/>
+          <rect x="10" y="132" width="100" height="4" fill="var(--bordeaux)"/><rect x="10" y="140" width="100" height="10" fill="var(--navy)"/>
+          <text x="60" y="78" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="10" fill="var(--navy)">Voor de tranen</text>
+          <text x="60" y="92" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="10" fill="var(--navy)">na de tiebreak.</text>
+          <text x="60" y="112" text-anchor="middle" font-family="Inter" font-weight="600" font-size="5" letter-spacing="1.5" fill="var(--green)">PADELSHIZZLE</text>
+        </svg>
+        <div><div class="display" style="font-size:12pt;color:var(--navy)">Clubhanddoek</div><p class="note">Crème badstof, regimental strepen.</p></div>
+      </div>
+      <div style="background:var(--navy);padding:5mm;display:flex;gap:4mm;align-items:center;color:var(--cream)">
+        <svg viewBox="0 0 90 190" width="22mm">
+          <rect x="10" y="14" width="70" height="168" rx="6" fill="#c9ccd2" opacity=".3"/>
+          <ellipse cx="45" cy="14" rx="35" ry="8" fill="var(--tan)"/>
+          <rect x="10" y="50" width="70" height="96" fill="var(--cream)"/>
+          <text x="45" y="76" text-anchor="middle" font-family="Libre Caslon Display" font-size="10" fill="var(--navy)">Officiële</text>
+          <text x="45" y="90" text-anchor="middle" font-family="Libre Caslon Display" font-size="10" fill="var(--navy)">Excuus-</text>
+          <text x="45" y="104" text-anchor="middle" font-family="Libre Caslon Display" font-size="10" fill="var(--navy)">ballen</text>
+          <text x="45" y="124" text-anchor="middle" font-family="Inter" font-weight="600" font-size="4.6" letter-spacing="1" fill="var(--bordeaux)">LAG AAN DE BAL.</text>
+          <text x="45" y="133" text-anchor="middle" font-family="Inter" font-weight="600" font-size="4.6" letter-spacing="1" fill="var(--bordeaux)">ALTIJD.</text>
+          <circle cx="45" cy="166" r="11" fill="var(--ball)"/>
+        </svg>
+        <div><div class="display" style="font-size:12pt">Ballenkoker</div><p class="note">“3 ballen, 0 excuses” — of juist alle excuses.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Product — kleding &amp; accessoires</span><span>13</span></div>
+</section>
+
+<!-- ============ 14. FOTOGRAFIE ============ -->
+<section class="page navy">
+  <div class="label" style="opacity:.75">09 — Fotografie &amp; art direction</div>
+  <h2 style="font-size:32pt">Het Gooi ontmoet Queens.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:4mm">
+    <div style="height:62mm;background:linear-gradient(160deg,#5d6b55,#2e4636 60%,#1d2b22);position:relative;display:flex;align-items:flex-end;padding:4mm"><div class="note">Kabeltrui over een padelshirt. Bierflesje in de hand, racket onder de arm.</div></div>
+    <div style="height:62mm;background:linear-gradient(200deg,#c9b48f,#8f7756 70%,#5c4a35);position:relative;display:flex;align-items:flex-end;padding:4mm"><div class="note" style="color:#f2ebdd">Oude Volvo 240 stationwagon naast de baan. Tas in de kofferbak.</div></div>
+    <div style="height:62mm;background:linear-gradient(180deg,#e9e1cf,#cfc3aa);position:relative;display:flex;align-items:flex-end;padding:4mm"><div class="note" style="color:var(--navy)">Stilleven: sokken, bitterballen, een te dure grip.</div></div>
+    <div style="height:62mm;background:linear-gradient(170deg,#3a2a30,#6e2232 70%,#2a1a20);position:relative;display:flex;align-items:flex-end;padding:4mm"><div class="note" style="color:#f2ebdd">Avond, clubhuis, vier mannen die hun eigen punten navertellen.</div></div>
+  </div>
+  <div class="grid3" style="margin-top:7mm;gap:10mm">
+    <div><h3>Wel</h3><p class="small">Analoge korrel, warm daglicht, echte mensen van 25–60. Mensen die lachen, niet die “focussen”. Ook de oudere heer met knie-brace.</p></div>
+    <div><h3>Niet</h3><p class="small">Stockfoto's van atleten in actie, slow-motion smashes, zweetdruppels, flitsende graphics. Geen sportschoolesthetiek.</p></div>
+    <div><h3>De grap in beeld</h3><p class="small">Ernstig geposeerd, absurd detail: een kapitein met een crest-blazer… die de bal net mist. Laat de kijker het zelf ontdekken.</p></div>
+  </div>
+  <div class="folio"><span>Fotografie</span><span>14</span></div>
+</section>
+
+<!-- ============ 15. WEBSITE ============ -->
+<section class="page">
+  <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:12mm">
+    <div>
+      <div class="label">09 — Website</div>
+      <h2 style="color:var(--navy);font-size:30pt">De webshop als clubhuis.</h2>
+      <p class="small">Gebaseerd op de rustige, redactionele opbouw van Aimé Leon Dore: veel wit (crème), kleine typografie in de navigatie, grote foto's, weinig knoppen.</p>
+      <div style="margin-top:4mm">
+        <p class="small"><b>1. Mededelingsbalk</b> in navy met een grap die per week wisselt.</p>
+        <p class="small"><b>2. Woordmerk gecentreerd</b>, navigatie in Inter-capitalen links en rechts.</p>
+        <p class="small"><b>3. Collecties als afdelingen:</b> “Clubhuis” (kleding), “Kleedkamer” (sokken, handdoeken), “Materiaalhok” (tassen, ballen).</p>
+        <p class="small"><b>4. Productnamen</b> met een ondertitel-grap, prijs klein en rustig.</p>
+        <p class="small"><b>5. Footer</b> met het Reglement van Orde en de crest.</p>
+      </div>
+    </div>
+    <!-- website mock -->
+    <div style="border:1px solid var(--line);background:var(--paper);box-shadow:0 6px 24px rgba(0,0,0,.08);font-family:Inter,sans-serif;align-self:start">
+      <div style="display:flex;gap:4px;padding:6px 8px;background:#e6e1d6"><span style="width:7px;height:7px;border-radius:50%;background:#c9c2b4"></span><span style="width:7px;height:7px;border-radius:50%;background:#c9c2b4"></span><span style="width:7px;height:7px;border-radius:50%;background:#c9c2b4"></span></div>
+      <div style="background:var(--navy);color:var(--cream);text-align:center;font-size:6.3pt;letter-spacing:.12em;padding:5px">GRATIS VERZENDING VANAF €75 — ONGEVEER ÉÉN BAANHUUR IN AMSTERDAM</div>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-size:5.8pt;letter-spacing:.18em;color:var(--navy)">
+        <div style="display:flex;gap:12px">CLUBHUIS <span>KLEEDKAMER</span> <span>MATERIAALHOK</span></div>
+        <div style="font-family:'Libre Caslon Display';font-size:14pt;letter-spacing:0">Padelshizzle</div>
+        <div style="display:flex;gap:12px;justify-content:flex-end">REGLEMENT <span>LID WORDEN</span> <span>TAS (0)</span></div>
+      </div>
+      <div style="height:42mm;background:#2E4636;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 16px;color:var(--cream)">
+        <div style="font-size:5.5pt;letter-spacing:.25em">HERFST / WINTER — DE CLUBCOLLECTIE</div>
+        <div style="font-family:'Libre Caslon Display';font-size:20pt;margin-top:3px">Serieus goed spul.</div>
+        <div style="font-family:'Libre Caslon Text';font-style:italic;font-size:10pt">Nooit serieus.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 14px 14px">
+        <div><div style="height:22mm;background:var(--cream);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 210 310" height="18mm" style="--base:var(--cream);--cuff:var(--cream);--s1:var(--navy);--s2:var(--green);--heel:var(--navy)"><use href="#sock"/></svg></div><div style="font-size:5.8pt;margin-top:4px;color:var(--navy)">The Club Sock</div><div style="font-family:'Libre Caslon Text';font-style:italic;font-size:5.6pt;color:var(--muted)">Was die in? (Nee.)</div><div style="font-size:5.6pt;color:var(--navy)">€ 18</div></div>
+        <div><div style="height:22mm;background:var(--cream);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 400 400" height="19mm"><path d="M160 30 C172 58 228 58 240 30 L312 50 L388 118 L372 340 L330 340 L320 170 L320 392 L80 392 L80 170 L70 340 L28 340 L12 118 L88 50 Z" fill="var(--green)"/></svg></div><div style="font-size:5.8pt;margin-top:4px;color:var(--navy)">Varsity Crewneck</div><div style="font-family:'Libre Caslon Text';font-style:italic;font-size:5.6pt;color:var(--muted)">Dept. of Questionable Volleys</div><div style="font-size:5.6pt;color:var(--navy)">€ 95</div></div>
+        <div><div style="height:22mm;background:var(--cream);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 300 220" height="13mm"><path d="M30 140 C30 60 85 24 150 24 C215 24 270 60 270 140 Z" fill="var(--navy)"/><path d="M18 138 C70 160 230 160 282 138 C296 162 260 196 150 196 C40 196 4 162 18 138 Z" fill="#141c31"/></svg></div><div style="font-size:5.8pt;margin-top:4px;color:var(--navy)">The Dad Cap</div><div style="font-family:'Libre Caslon Text';font-style:italic;font-size:5.6pt;color:var(--muted)">Lobus Ergo Sum</div><div style="font-size:5.6pt;color:var(--navy)">€ 39</div></div>
+        <div><div style="height:22mm;background:var(--cream);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 620 330" height="11mm"><rect x="40" y="100" width="540" height="210" rx="100" fill="var(--navy)"/><rect x="40" y="175" width="540" height="62" fill="var(--cream)"/><path d="M220 110 C228 30 392 30 400 110" fill="none" stroke="var(--tan)" stroke-width="16"/></svg></div><div style="font-size:5.8pt;margin-top:4px;color:var(--navy)">Clubhouse Holdall</div><div style="font-family:'Libre Caslon Text';font-style:italic;font-size:5.6pt;color:var(--muted)">2 rackets, 1 ego</div><div style="font-size:5.6pt;color:var(--navy)">€ 129</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Website</span><span>15</span></div>
+</section>
+
+<!-- ============ 16. BACK COVER ============ -->
+<section class="page navy" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+  <svg width="110" height="135" style="color:var(--cream);--bf:var(--ball);--banner:var(--cream);--bannertext:var(--navy);--cf2:var(--navy)"><use href="#crest"/></svg>
+  <div class="display" style="font-size:30pt;margin-top:8mm">Tot op de baan.</div>
+  <div style="font-style:italic;font-size:12pt;margin-top:2mm;opacity:.8">Of eigenlijk: tot aan de bar.</div>
+  <div class="label" style="margin-top:12mm;opacity:.6">Padelshizzle Athletic &amp; Social Club · padelshizzle.nl</div>
+</section>
+
+</body>
+</html>
